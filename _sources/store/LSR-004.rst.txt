@@ -47,10 +47,13 @@ LSR 004 - 标准库
      - 说明
    * - ``std.math``
      - 通用数学
-     - 初等函数、三角函数、指数对数、舍入、数值辅助
+     - 精确常量、初等函数、复数运算、舍入和显式近似
+   * - ``std.special``
+     - 特殊函数
+     - 误差函数、特殊积分、Gamma、Beta 和 zeta 函数
    * - ``std.cas``
      - 符号数学
-     - 数学等价、结构查询、保域化简、符号代入与重写，接口见 LSR-016 [7]_
+     - 代入、化简、微积分、求解、等价与结构查询，接口见 LSR-016 [7]_
    * - ``std.linalg``
      - 线性代数
      - 矩阵分解、求解、逆、行列式、特征值
@@ -68,16 +71,14 @@ LSR 004 - 标准库
      - 统一暴露 LSR-002 [2]_ 常量
    * - ``std.io``
      - 基础 I/O
-     - 文本输入输出与格式化
-   * - ``std.mathematics_error``
-     - 数学错误
-     - 固定内建 ``MathError`` 的构造、字段与终止函数，接口见 LSR-018 [8]_
+     - 通用显示、文本输入输出与格式化
 
 
 规则：
 
 - 模块名称与路径大小写敏感
 - ``std`` 根命名空间保留；用户模块定义在非 ``std`` 命名空间
+- 同一数学操作只提供一个正式名称。不同参数形式可重载；构造数学节点和执行计算、精确分解和数值分解分别说明语义
 
 3. 导入与库调用约定
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -101,6 +102,7 @@ LSR 004 - 标准库
 - ``import a.b`` 绑定模块对象到当前作用域（默认名为末段标识符）
 - ``import a.b as x`` 使用别名绑定模块对象
 - ``use a.b.{x, y as z}`` 导入符号；若与当前作用域重名则编译报错
+- ``print`` 默认可见，与 ``std.io.print`` 指向同一实现；显式局部绑定可遮蔽短名。该规则不把数学函数注入当前作用域
 
 3.2 调用约定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
@@ -140,6 +142,30 @@ LSR 004 - 标准库
 - ``import a.b`` / ``use a.b.{...}`` 中的 ``.`` 表示命名空间路径
 - 运行期表达式的 ``a.b`` 表示成员访问（模块对象、表、对象）
 
+3.4 ``std.io.print``
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``print`` 把零个或多个位置实参显示到标准输出，结果为 ``null``。各位置可以不同类型。只在相邻值之间写入 ``sep``，最后写入一次 ``end``。两者都是可选的具名 ``text`` 实参，默认分别为一个空格和一个换行符。
+
+.. code-block:: text
+
+   print()
+   print("进度: 50% {处理中}", end="")
+   print("坐标", (1/3, 2), ["甲", "乙"], sep=": ")
+   std.io.print(true, null, sep=", ", end="\n")
+
+没有位置实参时只写入 ``end``，所以 ``print()`` 输出一个换行。所有实参包括 ``sep``、``end`` 按源码顺序从左到右各求值一次。位置实参中的文本始终是待显示的值；``%`` 和花括号没有格式指令含义。显式格式控制可使用 ``printf``，普通输出无需格式串或预先转成文本。
+
+显示规则：
+
+- 顶层文本原样写出；元组、数组、表等容器中的文本使用引号并转义特殊字符。布尔值、空值、固定状态和错误值显示各自的内容
+- 精确数按其数学内容显示，近似数直接显示已存数值。工作精度保留在值中，普通输出省略精度后缀。显示不先转换为机器浮点数
+- 关系、带条件值、未求值操作和带余项的级数显示相应数学形式，保留条件的作用范围、操作及余项，不显示内部表示
+- 递归显示元组、数组、表、向量和矩阵，保留分组和形状。集合可显示为有限列举、区间及其并、参数族或条件集 [5]_；不展开无限集合
+- 函数等运行时值使用描述性文本，不执行该值。显示本身不触发化简、近似、等价证明或条件证明
+
+显示面向阅读，不保证输出可重新解析。保存和恢复精确表达式使用 ``std.cas.serialize_expr`` 和 ``std.cas.parse_serialized_expr``，不以显示文本代替序列化数据。
+
 4. 数学系统
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
@@ -155,22 +181,23 @@ LSR 004 - 标准库
 不能只凭底层小整数表示或符号整数性决定可用性。
 函数值的参数和值返回仍检查完整约束及量纲契约；不能因底层 ``num`` 相同而放宽受约束参数。
 
-数学 API 默认精确、保域，支持的数学运算可返回未求值式，不自动把精确输入改成浮点数。
-在已声明数学调用的支持域内，精确算法尚不能完成或成立条件未决时保留调用；
-确定无定义的运算报告错误。普通副作用函数、未绑定名称及参数错误不得借此自动延迟。
+数学 API 直接返回声明的数学值或容器，不要求调用方检查成功状态或取出载荷。固定多个输出按位置组成一个元组 [9]_。数学运算默认精确、保域，不自动把精确输入改成浮点数。
+支持域内，结果的必要条件随值传播；暂未求完的操作可作为数学表达式继续参与运算 [7]_。返回带条件的值不要求先证明全部条件。
+参数错误、确定无定义、取消和执行失败沿错误路径传播。普通副作用函数和未绑定名称不得自动延迟。
 ``sym`` 默认复数标量，实性、正性和整数性由假设或约束提供。
 复数平方根、对数和非整数幂采用单值主值；全部根和解由集合求解接口表达。
 复数没有无条件的实数顺序；取整、排序、分位数和区间判定须满足相应实数域及顺序条件。
 
-默认化简保留原定义域。``x/x``、``0*(1/x)`` 的消去须有局部非零及定义性前提；
-显式形式代数入口见 ``std.cas.simplify_formal`` [7]_，不得把它当成普通数学调用的默认策略。
+默认化简保留原定义域。消去 ``x/x``、``0*(1/x)`` 时须证明或随结果保留局部非零及定义性前提 [7]_。
 
 4.1 ``std.math``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
 ``std.math`` 的复数常量与复数函数语义见 LSR-010 [6]_。``pi``、``e``、``phi``
-是精确数学常量，不是隐藏的机器浮点近似。
+是精确只读常量，直接按名称取值，不带调用括号。初等函数对数值和符号式采用同一数学语义，不在 ``std.cas`` 另设同义入口。
+
+``isqrt(n)`` 返回非负整数平方根的下取整。``parse_rational(text)`` 把十进制文本精确转换为分数，末尾括号标出循环节。``prime_factors(n)`` 返回正整数的质因子与指数对数组及正因数个数。``trailing_zeros(n, radix)`` 计算非零整数在指定进制下的末尾零位数。质因数分解的输入和进制须能用 64 位无符号整数表示，进制至少为 2。
 
 .. list-table::
    :header-rows: 1
@@ -215,37 +242,51 @@ LSR 004 - 标准库
      - ``func atan(x num) -> num``
      - 反正切
    * - ``floor``
-     - ``func floor(x real) -> int``
+     - ``func floor(value num) -> num``
      - 向下取整
    * - ``ceil``
-     - ``func ceil(x real) -> int``
+     - ``func ceil(value num) -> num``
      - 向上取整
    * - ``round``
-     - ``func round(x real) -> int``
+     - ``func round(value num) -> num``
      - 舍入到最近整数，同距时远离零
    * - ``clamp``
-     - ``func clamp(x real, lo real, hi real) -> real``
-     - 截断到有序实区间，要求 ``lo <= hi``
-   * - ``approximate``
-     - ``func approximate(value num, precision int) -> num``
-     - 显式请求目标十进制有效位数；两个参数均必需
+     - ``func clamp(value num, lower num, upper num) -> num``
+     - 截断到有序实区间，要求 ``lower <= upper``
+   * - ``evalf``
+     - ``func evalf(value num, precision int) -> num``
+     - 以指定十进制有效位数近似，默认在结果端舍入
 
 
-``approximate`` 是精确数学进入近似计算的显式入口；通过 ``use`` 导入后可直接调用。
-``precision`` 必须是可具体求值的正整数，表示目标十进制有效位数，
-不是字节数、二进制位数、显示小数位数或量纲。不提供省略精度的一参形式；
-下例的 100 是显式实参，不是默认参数。具名实参采用普通调用规则：
+其他常用名称：
+
+- ``atan2(y, x)``、``sinh``、``cosh``、``tanh`` 和 ``asinh``、``acosh``、``atanh``
+- ``exp2``、``expm1``、``log2``、``log1p``、``hypot``；``log(x)`` 仅表示自然对数，指定底数可用 ``log(x, base)``
+- ``complex``、``re``、``im``、``conj``；``isfinite``、``isinf``、``isnan`` 和显式容差比较 ``isclose``
+
+4.1.1 ``evalf`` 的精度与舍入
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+``precision`` 必须显式给出，是可具体求值的正整数，表示目标十进制有效位数，不是小数点后位数或二进制位数。可选文本参数 ``mode`` 只接受以下两种值，其他值报 ``InvalidArgument``：
+
+- ``"final"`` （默认）：对给定表达式求值，在结果端按目标精度舍入
+- ``"step"``：使用目标工作精度逐步求值，中间运算的舍入会影响最终结果
+
+``std.cas.eval_real`` 和 ``std.cas.eval_complex`` 先代入参数，再按最终舍入规则求值。复数的实部和虚部分别按目标有效位数舍入。对消减严重的表达式，求值器可保留精确中间值或提高内部精度；无法确定目标有效位数时报告求值失败。已经舍入的输入只保留其存储值。
 
 .. code-block:: text
 
-   use std.math.{approximate}
+   use std.math.{evalf}
+   use std.special.{zeta}
 
-   let third = approximate(1/3, precision=100)
+   let z = zeta(100)
+   print(evalf(z, 45))
+   print(evalf(z, precision=45, mode="final"))
+   print(evalf(z, 45, mode="step"))
 
-成功时按请求工作精度计算支持的可求值部分，保留近似标记和目标工作精度；
-未知符号部分仍保留，不用默认值补齐。不能在所请求精度下完成时必须报告错误，
-不得以机器双精度冒充高精度成功。不保证正确舍入或认证误差界，
-误差估计与认证接口是可选扩展。已有近似输入提高工作精度不会恢复已丢失的信息。
+前两次调用相同；本例中最终舍入结果的末三位是 ``101``，逐步求值为 ``103``。两条路径不保证逐位一致。``round`` 仍舍入到整数，不负责精度选择。
+
+成功时保留近似标记和目标工作精度；未知符号部分仍保留，不用默认值补齐。不能满足所请求的精度契约时必须报告错误，不得以机器双精度冒充高精度成功。目标位数本身不保证正确舍入或认证误差界。提高已有近似输入的工作精度不会恢复丢失的信息。
 
 包含近似操作数的该次数学运算采用参与近似值中的最高工作精度，
 其可求值的精确子项按需要数值化；尚未绑定或暂不可求值的符号部分保留。
@@ -254,26 +295,49 @@ LSR 004 - 标准库
 
 .. code-block:: text
 
-   use std.math.{approximate, sqrt}
+   use std.math.{evalf, sqrt}
 
-   let a = approximate(sqrt(2), precision=100)
+   let a = evalf(sqrt(2), precision=100, mode="step")
    let mixed = a + sqrt(3)
 
 在支持的可求值域内，``mixed`` 按 100 位十进制工作精度近似求值；
 表达式中的 ``sqrt(3)`` 按需要参与该次计算，既有精确值不被原地改写。
 
-``approximate`` 对数学向量/矩阵按相同规则逐元素作用，保留形状及静态量纲；
-它不把数学容器变为普通数组，也不改变单位。其对应重载的参数和结果基本类型均保持
-``vector<num>`` 或 ``matrix<num>``。
+``evalf`` 的两种模式对数学向量和矩阵逐元素作用，保留容器类型、形状及静态量纲，不把数学容器变为普通数组。张量和带运行期单位的量也保留各自的类型和单位。下列形式中的 ``mode`` 均可省略，此时按 ``"final"`` 处理：
 
 .. code-block:: text
 
-   func approximate(value vector<num>, precision int) -> vector<num>
-   func approximate(value matrix<num>, precision int) -> matrix<num>
+   func evalf(value num, precision int, mode text) -> num
+   func evalf(value vector<num>, precision int, mode text) -> vector<num>
+   func evalf(value matrix<num>, precision int, mode text) -> matrix<num>
+   func evalf(value tensor<num>, precision int, mode text) -> tensor<num>
+   func evalf(value quantity<num>, precision int, mode text) -> quantity<num>
+
+4.1.2 ``std.special``
+""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+``std.special`` 中的 ``gamma``、``digamma``、``zeta``、``erf``、``erfc``、``Si``、``Ci``、``Ei``、``E1`` 和 ``li`` 接受实数和复数。``gamma`` 和 ``digamma`` 在非正整数处有极点，``zeta`` 在 1 处有极点。实数 ``x > 0`` 时，``Ei(-x) = -E1(x)`` 取实主值。``li(x)`` 取未平移的 ``Ei(log(x))``，在 0 和 1 处无定义。
+
+``bessel_j(order, value, precision)`` 对非负整数阶和有限实数值计算第一类贝塞尔函数，按 ``precision`` 指定的十进制有效位数舍入。
+
+``E1``、``Ci`` 沿负实轴取主对数分支。实数输入需要复值时取割线上侧，复数输入的虚部带符号零区分两侧。``lambert_w`` 和 ``lambert_w_negative_one`` 分别取第 0 支和第 −1 支。``elliptic_k`` 和 ``elliptic_e`` 使用参数 ``m = k^2``，割线从 1 沿实轴延至正无穷。
 
 4.2 ``std.linalg``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+``std.linalg.least_squares(A, b)`` 在残差二范数最小的解中取二范数最小的解，适用于矩形矩阵和秩亏矩阵。结果 ``x`` 满足 ``Aᴴ(Ax-b) = 0`` 且与 ``A`` 的核正交，``Aᴴ`` 表示共轭转置。向量右端返回向量；矩阵右端逐列求解，返回矩阵。精确输入保留精确结果，近似输入在最终结果处舍入。
+
+``std.sparse.stored_count`` 统计存储位置，包括显式零；``nonzero_count`` 只统计非零值，零性未决时报告 ``Inconclusive``。``rank(A)`` 返回存储值的精确秩。``lu(A)`` 返回满足 ``P A = L U`` 的 ``(P, L, U)``。``qr(A)`` 返回满足 ``A = Q R`` 的 ``(Q, R)``，正交列数等于秩；零矩阵用一个单位列和一行零表示。``qr_solve(A, b)`` 返回实矩阵的最小范数最小二乘解，包括秩亏情形。
+
+``std.sparse.svd(A, sweeps, precision)`` 返回 ``(U, s, Vt)``，满足 ``A ≈ U diag(s) Vt``，奇异值降序排列。``diagnostics(A, tolerance, sweeps, precision)`` 返回有效秩、使用的阈值和二范数条件数。有效秩只计严格超过阈值的奇异值；容差非正时，阈值取 ``max(m,n) * 10^(1-precision) * max(s)``。有效秩小于 ``min(m,n)`` 时条件数为正无穷。
+
+稀疏迭代法返回 ``(解, 是否收敛, 迭代次数, 初始残差范数, 最终残差范数, 诊断)``。诊断为 ``(停止原因, 解范数, 正规残差范数, 算子范数估计, 条件数估计)``，缺少的量用 ``null`` 表示。``lsqr`` 和 ``lsmr`` 从零开始求最小范数解；算子形式同时接收正向和转置乘法。``stationary`` 表示正规残差达标，允许原残差非零。投影条件数估计只描述迭代所及的子空间。
+
+``std.tensor.sum_axis(t, axes, keepdims)`` 的轴从 0 开始，可传单个轴或互异轴的数组。默认去掉归约轴，全部归约得到标量；``keepdims=true`` 保留这些轴，长度为 1。空和为 0。逐元素运算从末轴对齐，长度为 1 的轴可广播。
+
+``std.optimize.levenberg_marquardt`` 最小化残差平方和的一半。残差数和变量数可以不同，雅可比矩阵每行对应一个残差、每列对应一个变量。初值后可传上下界向量。返回 ``(解, 是否收敛, 迭代次数, 残差范数, 停止原因)``；非零残差处可按投影梯度判定驻点。
+
+``std.optimize.maximize_linear((p, q), constraints, domain)`` 在有界可行域上最大化 ``p*x + q*y``。约束三元组 ``(a, b, c)`` 表示 ``a*x + b*y <= c``。返回最大值和点数组：``"Real"`` 给出最优面的顶点，``"Integer"`` 给出全部最优格点。不可行时返回 ``null``。
 
 .. list-table::
    :header-rows: 1
@@ -282,59 +346,71 @@ LSR 004 - 标准库
      - 签名
      - 说明
    * - ``shape``
-     - ``func shape(A matrix) -> vector<int>``
+     - ``func shape(value matrix<num>) -> vector<num>``
      - 返回维度 ``[rows, cols]``
    * - ``transpose``
-     - ``func transpose(A matrix) -> matrix``
+     - ``func transpose(value matrix<num>) -> matrix<num>``
      - 非共轭转置
    * - ``adjoint``
-     - ``func adjoint(A matrix) -> matrix``
+     - ``func adjoint(value matrix<num>) -> matrix<num>``
      - 共轭转置
    * - ``det``
-     - ``func det(A matrix) -> num``
+     - ``func det(value matrix<num>) -> num``
      - 行列式（方阵）
    * - ``inv``
-     - ``func inv(A matrix) -> matrix``
+     - ``func inv(value matrix<num>) -> matrix<num>``
      - 矩阵逆（方阵）
    * - ``rank``
-     - ``func rank(A matrix) -> int``
+     - ``func rank(value matrix<num>) -> int``
      - 矩阵秩
    * - ``trace``
-     - ``func trace(A matrix) -> num``
+     - ``func trace(value matrix<num>) -> num``
      - 迹
    * - ``solve_left``
-     - ``func solve_left(A matrix, B matrix) -> matrix``
+     - ``func solve_left(lhs matrix<num>, rhs matrix<num>) -> matrix<num>``
      - 解 ``A X = B``
    * - ``solve_right``
-     - ``func solve_right(B matrix, A matrix) -> matrix``
+     - ``func solve_right(lhs matrix<num>, rhs matrix<num>) -> matrix<num>``
      - 解 ``X A = B``
    * - ``eig``
-     - ``func eig(A matrix) -> (matrix, matrix)``
-     - 按顺序返回（特征向量矩阵，特征值对角矩阵）
+     - ``func eig(value matrix<num>) -> (vector<num>, matrix<num>?)``
+     - 特征值向量和对应的特征向量矩阵；不请求特征向量时第二项为 ``null``
    * - ``svd``
-     - ``func svd(A matrix) -> (matrix, matrix, matrix)``
-     - 按顺序返回 ``(U, S, V)``，满足 ``A = U S V*``，其中 ``V*`` 为共轭转置
+     - ``func svd(value matrix<num>) -> (matrix<num>, vector<num>, matrix<num>)``
+     - 按顺序返回 ``(U, s, Vt)``，``s`` 为奇异值向量，右因子 ``Vt`` 已转置
 
+
+向量点积使用 ``dot``，单位矩阵、对角矩阵和伪逆分别使用 ``eye``、``diag``、``pinv``。常用分解使用 ``lu``、``qr``、``chol``、``eig``、``svd``。数值特征分解和奇异值分解是显式数值请求，不能替代 ``std.cas.symbolic_matrix`` 的精确分解。
+``eig(value, symmetric, vectors, maximum_iterations, precision)`` 可指定是否对称、是否请求特征向量、最大迭代次数和精度；``svd(value, maximum_sweeps, precision)`` 可指定最大扫描次数和精度。
 
 语义对齐：
 
 - ``solve_left(A, B)`` 与运算符 ``A \ B`` 等价
 - ``solve_right(B, A)`` 与运算符 ``B / A`` （矩阵语义）等价
-- ``eig`` 与 ``svd`` 的各分量按固定位置组成单个元组 [9]_
-- 精确输入默认走精确数学语义，不能因选用数值后端而隐式调用 ``approximate``；
+- ``eig`` 与 ``svd`` 的各分量按固定位置组成单个元组 [9]_；重构奇异值分解使用 ``U``、由 ``s`` 构成的对角因子及 ``Vt``，不再次转置末项
+- 对称矩阵的 ``eig`` 按特征值升序返回，特征向量按列对应。一般矩阵的特征值可以是复数
+- 精确接口不能因选用数值后端而隐式调用 ``evalf``；
   只能近似求解的接口须明确要求近似输入或显式近似请求，不能静默降精度
 - 奇异性或分支条件未决时保留所支持的数学调用；已证明奇异时报告 ``SingularMatrix``
 
 .. code-block:: text
 
-   import std.linalg
+   use std.linalg.{eig, svd}
+   use std.cas.symbolic_matrix.{jordan}
 
-   let (eigenvectors, eigenvalues) = linalg.eig(A)
-   let (U, S, V) = linalg.svd(A)
+   let A = mat[2, 1; 1, 2]
+   let (values, vectors) = eig(A)
+   let (U, s, Vt) = svd(A)
+   let (P, J) = jordan(A)
+   print(values, s, J)
 
 
 4.3 ``std.stats``
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+``uniform_order_mean(lower, upper, count, rank)`` 计算独立同分布均匀样本按升序排列后第 ``rank`` 个值的期望。端点是有限实数且 ``lower < upper``，样本数和秩是满足 ``1 <= rank <= count`` 的正整数。``poisson_variance(lambda)`` 给出有限非负参数的泊松分布方差。符号输入保留待证的参数条件。
+
+``count_integer_points(predicate, ranges)`` 统计满足谓词的格点，范围数组中的 ``(x, lo, hi)`` 包含两端。可追加各组大小数组，此时每个坐标按从对应组中选取该数量的组合数加权，各组权重相乘。``conditional_probability(event, given, ranges)`` 按范围内等可能的格点计算条件概率，条件事件概率为零时报告定义域错误。
 
 
 .. list-table::
@@ -344,25 +420,25 @@ LSR 004 - 标准库
      - 签名
      - 说明
    * - ``mean``
-     - ``func mean(x vector<num>) -> num``
+     - ``func mean(value vector<num>) -> num``
      - 均值
    * - ``median``
-     - ``func median(x vector<num>) -> num``
+     - ``func median(value vector<num>) -> num``
      - 中位数
-   * - ``var``
-     - ``func var(x vector<num>) -> num``
+   * - ``variance``
+     - ``func variance(value vector<num>) -> num``
      - 方差
-   * - ``std``
-     - ``func std(x vector<num>) -> num``
+   * - ``stddev``
+     - ``func stddev(value vector<num>) -> num``
      - 标准差
    * - ``quantile``
-     - ``func quantile(x vector<num>, q num) -> num``
+     - ``func quantile(value vector<num>, p num) -> num``
      - 分位数
    * - ``cov``
-     - ``func cov(x vector<num>, y vector<num>) -> num``
+     - ``func cov(lhs vector<num>, rhs vector<num>) -> num``
      - 协方差
    * - ``corr``
-     - ``func corr(x vector<num>, y vector<num>) -> num``
+     - ``func corr(lhs vector<num>, rhs vector<num>) -> num``
      - 相关系数
 
 
@@ -377,25 +453,25 @@ LSR 004 - 标准库
      - 签名
      - 说明
    * - ``seed``
-     - ``func seed(s int) -> bool``
+     - ``func seed(value int) -> bool``
      - 设置随机种子
    * - ``rand``
      - ``func rand() -> num``
      - ``U(0,1)`` 采样
    * - ``randint``
-     - ``func randint(lo int, hi int) -> int``
+     - ``func randint(lower int, upper int) -> int``
      - 区间整数采样
    * - ``normal``
-     - ``func normal(mu num, sigma num) -> num``
+     - ``func normal(mean num, stddev num) -> num``
      - 正态采样
    * - ``choice``
-     - ``func choice(x vector<num>) -> num``
+     - ``func choice(values vector<num>) -> num``
      - 离散采样
 
 随机引擎是有状态的例外，不适用纯函数默认规则。种子和 ``randint`` 端点须为可具体求值的整数；
-要求 ``lo <= hi``，整数采样结果是精确整数。``rand`` 与 ``normal`` 是显式分布采样入口，
+要求 ``lower <= upper``，整数采样结果是精确整数。``rand`` 与 ``normal`` 是显式分布采样入口，
 返回有限精度样本时须保留近似标记及工作精度，并公布采样精度；
-它们不隐式求值或近似符号参数。``normal`` 要求可求值实参数且 ``sigma > 0``。
+它们不隐式求值或近似符号参数。``normal`` 要求可求值实参数且 ``stddev > 0``。
 
 
 4.5 ``std.units``
@@ -432,12 +508,79 @@ LSR 004 - 标准库
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 
-``std.cas`` 的数学输入与结果使用 ``num``，不另设表达式基本类型。
-``substitute``、``match_expr``、``rewrite``、固定内建 ``rule``、
-保域 ``simplify`` 和显式 ``simplify_formal`` 由 LSR-016 [7]_ 定义。
+``std.cas`` 使用 ``num`` 表示数学标量和表达式，不另设表达式基本类型。
+``subs``、``match_expr``、``rewrite``、固定内建 ``rule``、
+``simplify`` 的条件和求值状态由 LSR-016 [7]_ 定义。
 未解释符号函数必须显式通过 ``symbolic_function(name text, arity int) -> func``
 构造，返回固定参数个数、参数和结果均为 ``num`` 的函数；
 普通未绑定函数名仍是名称错误。
+
+- ``diff``、``integrate``、``limit``、``simplify`` 和 ``expand`` 返回可继续运算的数学值。``derivative``、``primitive``、``integral`` 等显式构造未求值节点的操作与执行求导或积分的操作不同
+- ``integrate(f, x)`` 求原函数，``integrate(f, x, a, b)`` 从 ``a`` 积到 ``b``。变量可用符号或名称，首参数可另传局部假设，如 ``integrate(context, f, x, a, b)``
+- 实定积分在内部奇点处分段，各段端点按单侧极限判定收敛。``implicit_diff`` 对 ``F(x, y) = 0`` 求导时保留曲线方程和 ``F_y != 0`` 条件
+- 单个方程的 ``solve`` 和表达式求零点的 ``roots`` 直接返回 ``set<num>``，可表示有限解、区间并、参数族、带条件分支或仍以原方程为条件的集合 [5]_
+- ``solve(equations, variables, domain)`` 返回 ``set<vector<num>>``，坐标按未知量顺序排列。各分量的条件留在相应分量内 [5]_
+- ``std.cas.equation_solving`` 中的 ``groebner_basis(polynomials, variables)`` 和 ``reduced_groebner_basis(polynomials, variables)`` 返回不可变的 ``basis``。生成元为有理系数多项式数组 ``array<num>``，变量为不重复的符号数组 ``array<num>`` 或名称数组 ``array<text>``，从高到低排列。可追加 ``order text``，取 ``"Lex"``（默认）、``"GradedLex"`` 或 ``"GradedReverseLex"``。基保留所选单项式序、变量优先级和输入条件
+- ``fglm(b, variables, order) -> basis`` 对有限维商空间换序，目标变量必须是原变量的一个排列。换序不改变源基。正维理想不能用 FGLM 换序；变量遗漏、重复或引入新变量均报错
+- ``ideal_membership(p, b) -> bool`` 判定多项式是否属于基 ``b`` 生成的理想。``elimination_ideal(b, count) -> set<num>`` 消去优先级最高的前 ``count`` 个变量，``count`` 为从零到变量个数的整数。两者也可用生成元数组和变量数组代替 ``b``
+- ``polynomials(b) -> set<num>`` 只投影多项式并保留条件，不保留单项式序、变量优先级或基的认证。普通集合不能作为 ``basis`` 使用
+- ``normal_form(p, b)`` 按已保存基的变量顺序和单项式序计算正规形。``quotient_dimension(b)`` 求对应有限维商代数的向量空间维数
+- ``std.cas.integer_line(constraints, variables, parameters)`` 按变量顺序返回整数解向量。自由参数可用一个符号或符号数组，整数性和联合取值范围保留在条件中。支持有理仿射约束、整除余数和下取整等式。无解时向量为空。``predicates(conditions)`` 将可表达为谓词的条件转成可用于求解的关系式数组
+- ``std.linalg.smith(A)`` 返回整数矩阵 ``(D, U, V)``，满足 ``U*A*V = D``。左右变换幺模，非零对角元为正数，依次整除
+- ``std.linalg.hermite(A)`` 返回行 Hermite 标准形和幺模左变换 ``(H, U)``，满足 ``U*A = H``。主元为正，主元上方的元素非负且小于该主元，零行置底
+- ``std.linalg.expm(A[, precision])`` 计算有限实或复方阵的数值指数。``qz(A,B[, maximum_iterations, precision])`` 对同阶实方阵返回 ``(S,T,Q,Z)``，满足 ``A=Q*S*Zᵀ``、``B=Q*T*Zᵀ``，允许 ``B`` 奇异。两者默认精度为 32 位
+- ``std.sparse.eigsh(A, count, which, maximum_iterations, precision)`` 取实对称稀疏矩阵的部分谱。``LA``、``SA``、``LM`` 分别按代数值最大、最小和模最大选取，返回特征值、列特征向量和残差
+  第三参数也可传实数 ``sigma``，选取最接近该目标的特征值，按距离递增、等距时按特征值递减排列。可省略最后两个参数
+- ``std.optimize.maximize_linear(c,A,b,domain)`` 最大化 ``cᵀx``，约束为 ``Ax ≤ b``，变量符号自由。返回最优值与一个最优点；不可行返回 ``null``，无界返回正无穷与一个可行点
+- ``std.ode.solve_ivp(method,rhs,initial,start,times,step,abs_tol,rel_tol,max_steps,precision[,event,direction,terminal])`` 返回采样状态、事件时间与状态对、停止信息。按积分方向定位步内多次过零，方向 -1、0、1 分别选择下降、任意和上升过零。方向 0 也检测孤立相切。终止事件取首个匹配点。有限采样可能漏掉密集根，近零极值受插值与舍入误差影响
+- ``std.nonlinear.isolate(f, x, lo, hi, minimum_width, maximum_depth, precision)`` 返回区间数组与覆盖是否完整。每项为 ``(左端, 右端, 唯一根已证)``。未能认证的区间仍随结果返回
+- ``std.nonlinear.newton`` 和 ``secant`` 的短调用以 ``abs_tol * abs(f(initial))`` 为残差阈值。在 ``rel_tol`` 后显式传入 ``residual_tol`` 时，按该绝对残差阈值判停。两种调用的步长阈值均为 ``max(abs_tol, rel_tol*abs(x))``
+- ``std.cas.equation_solving`` 中，``rational_range(f, x)`` 求实有理函数的值域，``floor_partition(f, x, k)`` 返回取值及对应自变量集合的配对数组，``k`` 为整数周期索引。``parameter_values(f, relation, x, a, quantifier)`` 按照 ``"forall"`` 或 ``"exists"`` 量化实变量 ``x``，求使 ``f`` 与零满足指定关系的实参数 ``a`` 的集合。其他自由参数可保留在集合构造式和实数前提中，参数使首项消失时按降次后的关系判断
+- ``std.cas.algebra`` 提供 ``factor``、``collect`` 等代数操作；``std.cas.complex_analysis.residue`` 计算留数；``std.cas.calculus.inflection_points`` 返回有序的 ``array<num>``；``std.cas.symbolic_matrix.jordan`` 返回 ``(P, J)``
+- ``std.cas.algebra.factor_mod(f,x,p[,a,m])`` 在素域或以不可约多项式 ``m(a)`` 定义的有限扩域上分解。``factor_extension(f,x,a,m)`` 在对应的有理数扩域上分解。两者返回首项系数与 ``(首一因子, 重数)`` 数组
+- ``std.cas.algebra`` 中，``div_mod(p, q, x)`` 返回多项式商和余式，``real_partial_fractions(f, x)`` 求实部分分式，``ordered_real_roots(equation, x)`` 返回升序排列的不同实根，``isolate_algebraic(value, x)`` 返回最小多项式与实根隔离区间
+- ``std.cas.calculus.global_extrema(f, x, domain)`` 返回下确界、全部取值点、上确界、全部取值点；未取到的界对应空点数组。等式约束形式为 ``global_extrema(f, equation, variables)``，可追加表达式数组和与零比较的关系符数组。每个点按变量顺序列出坐标
+- ``std.cas.calculus`` 中，``joint_limit(f, variables, point)`` 返回 ``("exists", value)`` 或 ``("does not exist", null)``，无法判定时报告未决。``scalar_potential(field, variables)`` 按梯度等于给定场的约定求势函数
+- ``std.special.bessel_j(n, z)``、``std.stats.factorial(n)``、``std.stats.comb(n, k)`` 可直接构造符号表达式。固定整数阶的第一类贝塞尔函数用 ``diff`` 求导。阶乘和组合数的参数为非负整数，``k > n`` 时组合数为零
+  在原式有定义的范围内，阶乘和组合数之比可按整数移位化为有限乘积；组合数的上下参数可以同时移动。分母组合数须非零，分子越出支撑时保留零值。
+- ``std.stats.rising(x,n)`` 和 ``falling(x,n)`` 分别为有限数 ``x`` 起始的升、降阶乘。对非负整数 ``n``，分别累乘 ``x+j`` 和 ``x-j``，其中 ``0 ≤ j < n``。零阶返回一，负数或分数起点也按有限乘积计算
+- ``std.cas.elementary_integral(f, x)`` 返回类别与数据数组。``"elementary"`` 的唯一元素是原函数；``"exponential"`` 给出指数、系数分子与分母、分母界、候选分子和余项。经换元证明时，第七项为坐标 ``t=g(x)``，前六项中的原变量代表 ``t``，条件仍约束原变量；``"algebraic"`` 给出被开方量、根指数、特征标、基、候选原函数、余项和第一类标志（0 或 1）。后两类表示已证的初等积分障碍。无法判定时报告未决
+- ``std.cas.series.symbolic_sum(f, k, a, b)`` 对整数闭区间求和，空区间返回零。``telescoper(f, k, n)`` 返回升移位系数数组 ``c`` 和有理证书 ``r``，满足 ``Σ c[j](n) f(n+j,k) = Δ_k(r(n,k) f(n,k))``。该恒等式在各项有定义处使用；定和还需要处理端点和支撑集
+  有理函数和超几何项可通过差分原函数求和，例如 ``symbolic_sum(k*factorial(k), k, 0, n)`` 在非负整数 ``n`` 上等于 ``factorial(n+1)-1``。约分保留原始除数的定义域；递推求和须分别处理首项系数为零的行及移动边界。
+  在完整区间 ``0..n`` 上，``symbolic_sum`` 可对带多项式权的二项卷积 ``comb(a,k)*comb(b,n-k)`` 求和。``a,b`` 为非负整数，超出支撑的项取零。
+  有限和 ``Σ P(k)*r^k`` 在 ``r=1`` 时按多项式求和。``r=0`` 时，正下标各项为零；包含零或负下标的非空区间须排除该比值。空区间仍返回零。
+- ``std.special.jacobi_p(n,a,b,x)`` 表示 Jacobi 多项式，阶数为非负整数，参数按多项式延拓，允许负整数。``linear_recurrence`` 与 ``symbolic_sum`` 可以用它表示生成函数为两个线性因子幂之积的序列
+- ``std.special.elliptic_f(phi,m)``、``elliptic_e(phi,m)``、``elliptic_pi(n,phi,m)`` 分别表示第一、第二、第三类实不完全椭圆积分。振幅 ``phi`` 用弧度，参数 ``m`` 为模的平方。取从 0 到振幅的实路径，第三类积分的分母包含 ``1-n*sin(t)^2``
+- ``std.cas.series.euler_maclaurin(f,n,first,order)`` 返回从 ``first`` 起的无穷尾和估计与绝对误差上界。支持可证明余项界的移位幂、衰减指数和几何项的有限线性组合
+- ``principal_value(integral(f, x, a, b))`` 计算内部极点各自对称截断的柯西主值。``integral_convergence(integral(f, x, a, b), p)`` 返回使反常积分收敛的实参数集合。``std.cas.complex_analysis.circle_integral(f, z, center, radius)`` 沿逆时针圆周积分。``std.cas.integral_transforms.laplace`` 可在首参数传入局部假设，第三项为收敛区域的条件数组
+- ``std.cas.integral_transforms.z(f,n,z)`` 返回单边 Z 变换 ``Σ f(n)/z^n``、参数条件及收敛域条件，求和从 ``n=0`` 开始。多项式权可与几何序列、正弦余弦的乘积及正整数幂、``comb(m,n)``、``1/factorial(n)`` 或除以 ``factorial(n)`` 的升降阶乘组合。收敛域按原级数的普通收敛判定，包含条件收敛的边界点。例如 ``rising(1/2,n)/factorial(n)`` 在 ``z=-1`` 收敛，在 ``z=1`` 发散。有限支撑序列允许任意非零 ``z``；仅首项可能非零时也允许 ``z=0``。原序列在首项的定义域限制仍然有效
+  分段序列按分支顺序选取非负整数下标，单点也参与求和。有限窗口保留端点，延迟 ``d`` 项的尾序列贡献为从零重新编号后的变换乘以 ``z^(-d)``。
+- ``std.cas.integral_transforms.inverse_laplace(F,s,t)`` 支持分母为一次或二次多项式正整数次幂的严格真分式。参数导致极点合并时，使用相应的重根公式或保留区分根的条件
+- ``std.cas.geometry`` 中，``circle_line_intersection`` 返回相交类型及带重数的交点，``parabola`` 返回焦点和准线，``closest_on_segment`` 返回最近点和距离
+- ``std.cas.symbolic_matrix`` 中，``rref_with_pivots(A)`` 返回行最简形和从 1 起的主元列序号，``positive_definiteness_regions(A, a)`` 分别给出正定和奇异半正定参数集合。``minimal_polynomial(A, x)`` 求最小多项式，``diagonalizable(A)`` 判断复数域可对角化性。``natural_power(context, A, n)`` 求矩阵的自然数次幂，``exponential(context, A, t)`` 求 ``exp(t*A)``
+- ``std.cas.series(expr, x, point, order)`` 给出正则中心的 Taylor 截断多项式。``std.cas.series`` 模块中的 ``series`` 和 ``series_at_infinity`` 分别沿正实轴在零点或无穷远展开，保留分数幂、对数项和余项。例如 ``series(exp(sqrt(x)), x, 3)`` 保留到 ``x^3``，余项为 ``O(x^(7/2))``。对 ``p + O(g)``，``remainder`` 返回 ``g``，``remove_remainder`` 返回 ``p``。只求一项可用 ``series_coefficient``
+- ``std.cas.series.puiseux(F, x, y, c, n)`` 在 ``x`` 从右侧趋近 ``c`` 时展开 ``F(x,y) = 0`` 的各个分支，保留重数。``revert([0, a, b, ...], n)`` 返回复合逆级数的前 ``n`` 个系数（含常数项），要求 ``a != 0``。省略 ``n`` 时按输入长度截断
+- ``std.cas.series.intersection_multiplicity(F, G, x, y, x0, y0)`` 给出两条平面代数曲线在指定点的局部交数。隐式代数根 ``root_of(k,c0,...,cN)`` 按从零开始的索引标识首一多项式 ``z^(N+1) + cN*z^N + ... + c0`` 的根。
+- 在 ``std.cas.series`` 中，``diff(f, x, n)`` 先求导再截断，``integrate(f, x, n)`` 给出忽略积分常数的局部原函数展开，``revert(f, x, n)`` 给出零点附近的复合逆展开。``compare_scales(f, g, x)`` 沿正实轴趋近零时比较绝对值的阶，依次用 −1、0、1 表示较小、同阶、较大，要求 ``g`` 在该邻域内不恒为零。
+- ``std.cas.series.convergence_interval(term, index, parameter)`` 依次返回收敛、绝对收敛、条件收敛和发散的参数集合。``linear_recurrence(coefficients, forcing, initial, first, index)`` 按从最近项到最远项的系数及从 ``first`` 起的连续初值返回通项和可确定的稳态值。``fourier_coefficients(f, t, period, n)`` 返回中心周期区间上的常数项、余弦系数、正弦系数和接合点的级数和
+- ``std.cas.assumptions`` 构造显式局部假设。``std.cas.conditions_of`` 返回数学对象所带的条件，``std.cas.is_unevaluated`` 查询是否保留未求值操作 [7]_；普通计算不以查询这两项为前提
+- ``std.cas.ordinary_differential_equations`` 的标量方程求解直接返回数学值，``curves`` 可查看解曲线及各自的参数和条件；``constant_system`` 按分量返回 ``array<num>``
+- ``integral_curves`` 给出微分形式的局部积分曲线。对实方程 ``y' = g(x) sqrt(y)`` 的零初值，在初值点两侧分别判定能否立即离开零解。在初值点的某个开邻域内相同的解具有相同的局部行为，延拓到更大区间时可以有不同的等待时间
+- ``linear_equation`` 在每个满足条件的连通区间上给出通解，各区间的积分常数独立。一阶方程的首项系数有唯一孤立实零点时，求解器还尝试用原方程认证穿越该点的解。``curves`` 分别列出正规解族和另有定义域的延拓解，``linear_parts`` 取正规解族的基、特解和自由参数
+- ``linear_initial_value`` 的系数按导数阶数从高到低排列，初值从函数值开始按阶数递增。``fit_linear`` 用已有通解拟合初值
+
+.. code-block:: text
+
+   use std.math.{sin, sqrt, evalf}
+   use std.cas.{diff, integrate, solve, subs}
+
+   sym x
+   print("导数:", diff(sin(x), x))
+   let primitive_value = integrate(x^2, x)
+   print("积分:", primitive_value)
+   print("解集:", solve(x^2 == 1, x))
+   print("代入:", subs(x^2 + 1, x => 2))
+   print("近似:", evalf(sqrt(2), 50))
 
 ``num`` 和数学容器的 ``==``/``!=`` 构造数学关系；逐元素比较生成关系值元素。
 布尔结构查询使用 ``std.cas.same_structure``，内部集合去重、哈希和匹配也使用结构规则，
@@ -451,10 +594,10 @@ LSR 004 - 标准库
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 数学区间默认为实数集合，整数端点不把它改为整数集合，构造与成员语义见 LSR-017 [10]_。
-端点倒置时区间为空；端点相等时仅双闭区间为单点，其余为空。
+端点倒置时区间为空；有限端点相等时仅双闭区间为单点，其余为空。无穷端点始终开放，不是实数成员。
 端点顺序未知时保留符号区间，代入后继续按同一规则判定。
 普通端点和符号端点没有不同的成员域或值语义。
-端点必须满足实数值约束；实性未决报告 ``Inconclusive``，而不是猜测成员域。
+有限端点必须满足实数值约束；实性未决报告 ``Inconclusive``，而不是猜测成员域。
 区间整体 ``==``/``!=`` 构造数学关系，布尔结构查询使用 ``same_structure``。
 整数 ``range`` 与实区间独立，其步进和取值须可具体计算；
 不得从端点的内部表示推断 ``interval<int>``。
@@ -535,8 +678,14 @@ LSR 004 - 标准库
 - ``NumericalFailure`` ：近似计算或机器转换无法满足精度/范围契约
 - ``ResourceLimit``、``Cancelled`` ：计算资源耗尽或取消
 
-普通数学函数直接返回签名声明的结果值。计算失败通过 LSR-018 [8]_ 的 ``raise``
-与故障传播机制报告；错误类别、操作和消息必须保留，不以零、空结果或低精度结果冒充成功。
+普通数学函数直接返回签名声明的结果值。计算失败按 LSR-018 [8]_ 的故障传播规则自动传到当前执行请求边界；保留错误类别、操作、消息和可用的源码位置，不以零、空结果或低精度结果冒充成功。
+
+数值求根返回的停止原因区分残差达标、有效括区达标和仅步长达标。前两项表示满足相应容差；仅步长达标时收敛标记为假，保留当前点及残差。数值常微分方程的固定步长取给定幅值，方向由起止点确定，末步截到终点。提前停止时保留实际到达的时间、状态和停止原因。
+
+积分估计误差和自适应常微分方程的局部误差用于步长与停止判断。只有算法明确给出经验证的界时，才能将其作为误差上界使用。迭代达到上限、停滞、数值失败和资源耗尽均须保留各自原因。
+
+``std.integrate.adaptive`` 与 ``std.cas.integrate_adaptive`` 在开放子区间使用嵌入式 Gauss–Kronrod 求积。可在精度后传入 ``breakpoints array<num>``，指定闭区间内的有限实数分点。分点顺序不限，重复点与端点只计一次。求积保留积分方向，节点避开分点和端点，所有子区间共享全局误差容限。已知的跳跃或局部尖峰应显式给出分点；有限采样可能遗漏节点之间的变化。
+
 ``if``/``while`` 接受布尔值或数学关系，关系自动判真，未知报告 ``Inconclusive``；
 数字不能作真假转换。普通布尔逻辑短路，关系上的逻辑运算构造表达式，
 程序控制流仅执行已确定分支，不把副作用隐式符号化。
@@ -558,6 +707,7 @@ LSR 004 - 标准库
 
 - ``std`` 下 API 采用语义化版本管理
 - 对外函数签名变更属于破坏性变更，需提升主版本
+- ``std`` 2.0.0 起，``groebner_basis`` 和 ``reduced_groebner_basis`` 的返回类型从 ``set<num>`` 改为 ``basis``。旧调用省略单项式序时仍使用字典序。需要集合时改用 ``polynomials(b)``，判成员或消元时直接传 ``b``，不再用 ``set_to_array`` 转换
 - 新增函数保持向后兼容调用行为；既有函数语义保持稳定
 - 无序、按相等关系去重的同类数学结果使用集合 [5]_；按固定位置区分的结果使用元组 [9]_，需要顺序或重数的结果使用向量或接口定义的组合
 
@@ -568,9 +718,7 @@ LSR 004 - 标准库
 .. code-block:: text
 
    import std.math
-   import std.linalg as la
-   use std.stats.{mean, std}
-   use std.units.{strip}
+   use std.stats.{mean, stddev}
    
    let A = mat[2,1;1,3]
    let B = mat[1;2]
@@ -580,11 +728,13 @@ LSR 004 - 标准库
    let s = math.sin(angle)
    
    let speed = 36<km/h>
-   let raw_si = strip(speed as <m/s>)
+   let raw_si = speed as num
+   print(X, s, raw_si)
    
    let xs = vec[1,2,3,4,5]
    let m = mean(xs)
-   let sd = std(xs)
+   let sd = stddev(xs)
+   print("均值和标准差:", m, sd)
 
 
 10. 引用
@@ -594,9 +744,9 @@ LSR 004 - 标准库
 .. [2] :doc:`LSR-002 - 标准常量规范 <LSR-002>` - 标准常量定义来源
 .. [3] :doc:`LSR-003 - Lamina C 扩展与插件规范 <LSR-003>` - 标准库可由扩展模块补充实现
 .. [4] :doc:`LSR-008 - 量纲剥离（Unit Stripping）规范 <LSR-008>` - ``as num`` 量纲剥离语义来源
-.. [5] :doc:`LSR-013 - 集合类型规范 <LSR-013>` - 有限集合与数学解集返回约定
+.. [5] :doc:`LSR-013 - 集合类型规范 <LSR-013>` - 数学集合、解集与有限枚举
 .. [6] :doc:`LSR-010 - 虚数单位与复数规范 <LSR-010>` - ``std.math`` 复数常量与复数函数语义来源
 .. [7] :doc:`LSR-016 - 数学值与符号操作规范 <LSR-016>` - ``std.cas`` 的结构、等价、化简与符号操作
-.. [8] :doc:`LSR-018 - Never 底类型与 raise 终止效应规范 <LSR-018>` - 数学错误值与故障传播
+.. [8] :doc:`LSR-018 - Never 底类型与 raise 终止效应规范 <LSR-018>` - 结构化数学错误与故障传播
 .. [9] :doc:`LSR-012 - 元组类型规范 <LSR-012>` - 按固定位置组合与解构多个结果
 .. [10] :doc:`LSR-017 - 区间类型规范 <LSR-017>` - 默认实数区间及符号端点

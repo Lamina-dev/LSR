@@ -114,7 +114,11 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">num</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">LmValue</span> <span class="pre">*</span></code>，引用运行时数学值</p></td>
-<td><p>保留数值、符号式、关系和近似属性；原生函数须明确支持的数学值域</p></td>
+<td><p>保留数值、符号式、关系、近似属性、局部条件和未求值操作；原生函数须明确支持的数学值域</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">basis</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LmValue</span> <span class="pre">*</span></code>，引用不可变的 Gröbner 基</p></td>
+<td><p>保留基的单项式序、变量优先级与条件；可复制和释放句柄，不能把多项式序列当作基返回</p></td>
 </tr>
 </tbody>
 </table>
@@ -128,7 +132,7 @@
 检查溢出和非零下溢；不能表示为有限非零数时报告 <code class="docutils literal notranslate"><span class="pre">NumericalFailure</span></code>。
 该边界允许精确输入发生已声明的数值舍入，但不承诺保留超出 binary64 的精度，
 也不能用来让普通 <code class="docutils literal notranslate"><span class="pre">sqrt</span></code> 等标准数学调用经隐藏 FFI 自动失去精确性。
-若需先控制近似计算，调用者可显式使用 <code class="docutils literal notranslate"><span class="pre">std.math.approximate</span></code> <a class="footnote-reference brackets" href="#id17" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>。
+若需先控制近似计算，调用者可显式使用 <code class="docutils literal notranslate"><span class="pre">std.math.evalf</span></code>；逐步求值须指定 <code class="docutils literal notranslate"><span class="pre">mode=&quot;step&quot;</span></code> <a class="footnote-reference brackets" href="#id17" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>。
 返回的 <code class="docutils literal notranslate"><span class="pre">double</span></code> 始终是保留完整 binary64 表示值的近似 <code class="docutils literal notranslate"><span class="pre">num</span></code>。ABI 的工作精度为
 53 个二进制有效位，参与语言传播时按 15 位十进制工作精度记录；精度单位转换不重新舍入该表示值，
 也不把工作位数作为认证准确位数。原生返回 NaN 或无穷时报告 <code class="docutils literal notranslate"><span class="pre">NumericalFailure</span></code>；
@@ -155,7 +159,7 @@
 <h4>2.3 错误与回调边界<a class="headerlink" href="#id12" title="链接到此标题。">¶</a></h4>
 <p>外部接口必须声明可观测的失败协议。可能失败的 C 函数使用状态返回和结果输出参数，
 或 <code class="docutils literal notranslate"><span class="pre">lmx.h</span></code> 提供的等效错误结果接口；绑定将非成功状态映射为带类别、操作和消息的
-<code class="docutils literal notranslate"><span class="pre">MathError</span></code>，沿 LSR-018 <a class="footnote-reference brackets" href="#id19" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> 传播。仅在已检查的输入范围内保证无失败的函数，
+结构化故障，保留可用的调用位置并沿 LSR-018 <a class="footnote-reference brackets" href="#id19" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> 传播，不先转成诊断文本。仅在已检查的输入范围内保证无失败的函数，
 才可直接以 C 返回值承载结果。<code class="docutils literal notranslate"><span class="pre">void</span></code> 内核不是无错误协议的豁免，
 调用适配层仍须报告分配失败、范围失败和原生运算错误。</p>
 <p>不得以零、空集合、NaN 或默认值伪装成功，也不得让 C++ 异常跨越 C ABI。

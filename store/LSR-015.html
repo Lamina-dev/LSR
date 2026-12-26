@@ -181,6 +181,9 @@
 </section>
 <section id="id10">
 <h3>2.3 浮点数类型<a class="headerlink" href="#id10" title="链接到此标题。">¶</a></h3>
+<p>语言层 <code class="docutils literal notranslate"><span class="pre">evalf(value,</span> <span class="pre">precision=100)</span></code> 的精度单位为十进制有效位数。默认在最终结果处舍入，
+<code class="docutils literal notranslate"><span class="pre">mode=&quot;step&quot;</span></code> 则逐步舍入。适配层须将目标精度换算为所需的二进制工作精度。
+提高工作精度无法恢复输入已丢失的有效位。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>类型名</p></th>

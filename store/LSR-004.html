@@ -51,7 +51,7 @@
 </section>
 <section id="id2">
 <h2>摘要<a class="headerlink" href="#id2" title="链接到此标题。">¶</a></h2>
-<p>定义 Lamina 标准库（<code class="docutils literal notranslate"><span class="pre">std</span></code> ）的模块结构、导入与调用规则、数学核心 API 和错误模型；扩展模块可补充标准库实现 <a class="footnote-reference brackets" href="#id43" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>。</p>
+<p>定义 Lamina 标准库（<code class="docutils literal notranslate"><span class="pre">std</span></code> ）的模块结构、导入与调用规则、数学核心 API 和错误模型；扩展模块可补充标准库实现 <a class="footnote-reference brackets" href="#id48" id="id3" role="doc-noteref"><span class="fn-bracket">[</span>3<span class="fn-bracket">]</span></a>。</p>
 </section>
 <section id="id4">
 <h2>技术规范<a class="headerlink" href="#id4" title="链接到此标题。">¶</a></h2>
@@ -59,7 +59,7 @@
 <h3>1. 设计目标<a class="headerlink" href="#id5" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>统一、稳定、可组合的标准 API</p></li>
-<li><p>对齐 LSR-000 <a class="footnote-reference brackets" href="#id41" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 的静态强类型与单位系统</p></li>
+<li><p>对齐 LSR-000 <a class="footnote-reference brackets" href="#id46" id="id6" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 的静态强类型与单位系统</p></li>
 <li><p>覆盖数学核心能力（数值、线代、统计、随机、单位）</p></li>
 <li><p>同名函数跨平台语义一致</p></li>
 </ul>
@@ -77,39 +77,39 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.math</span></code></p></td>
 <td><p>通用数学</p></td>
-<td><p>初等函数、三角函数、指数对数、舍入、数值辅助</p></td>
+<td><p>精确常量、初等函数、复数运算、舍入和显式近似</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.cas</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.special</span></code></p></td>
+<td><p>特殊函数</p></td>
+<td><p>误差函数、特殊积分、Gamma、Beta 和 zeta 函数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.cas</span></code></p></td>
 <td><p>符号数学</p></td>
-<td><p>数学等价、结构查询、保域化简、符号代入与重写，接口见 LSR-016 <a class="footnote-reference brackets" href="#id47" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a></p></td>
+<td><p>代入、化简、微积分、求解、等价与结构查询，接口见 LSR-016 <a class="footnote-reference brackets" href="#id52" id="id8" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.linalg</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.linalg</span></code></p></td>
 <td><p>线性代数</p></td>
 <td><p>矩阵分解、求解、逆、行列式、特征值</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.stats</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.stats</span></code></p></td>
 <td><p>统计</p></td>
 <td><p>描述统计、分位数、协方差、相关系数</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.random</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.random</span></code></p></td>
 <td><p>随机数</p></td>
 <td><p>伪随机引擎、分布采样、种子控制</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.units</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.units</span></code></p></td>
 <td><p>单位工具</p></td>
 <td><p>单位转换辅助与量纲工具函数</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.constants</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.constants</span></code></p></td>
 <td><p>常量集</p></td>
-<td><p>统一暴露 LSR-002 <a class="footnote-reference brackets" href="#id42" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> 常量</p></td>
+<td><p>统一暴露 LSR-002 <a class="footnote-reference brackets" href="#id47" id="id9" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> 常量</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std.io</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.io</span></code></p></td>
 <td><p>基础 I/O</p></td>
-<td><p>文本输入输出与格式化</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">std.mathematics_error</span></code></p></td>
-<td><p>数学错误</p></td>
-<td><p>固定内建 <code class="docutils literal notranslate"><span class="pre">MathError</span></code> 的构造、字段与终止函数，接口见 LSR-018 <a class="footnote-reference brackets" href="#id48" id="id10" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a></p></td>
+<td><p>通用显示、文本输入输出与格式化</p></td>
 </tr>
 </tbody>
 </table>
@@ -117,12 +117,13 @@
 <ul class="simple">
 <li><p>模块名称与路径大小写敏感</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">std</span></code> 根命名空间保留；用户模块定义在非 <code class="docutils literal notranslate"><span class="pre">std</span></code> 命名空间</p></li>
+<li><p>同一数学操作只提供一个正式名称。不同参数形式可重载；构造数学节点和执行计算、精确分解和数值分解分别说明语义</p></li>
 </ul>
 </section>
+<section id="id10">
+<h3>3. 导入与库调用约定<a class="headerlink" href="#id10" title="链接到此标题。">¶</a></h3>
 <section id="id11">
-<h3>3. 导入与库调用约定<a class="headerlink" href="#id11" title="链接到此标题。">¶</a></h3>
-<section id="id12">
-<h4>3.1 导入语法<a class="headerlink" href="#id12" title="链接到此标题。">¶</a></h4>
+<h4>3.1 导入语法<a class="headerlink" href="#id11" title="链接到此标题。">¶</a></h4>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import std.math
 import std.linalg as la
 
@@ -135,10 +136,11 @@ use std.constants.{G as GRAVITY}
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">a.b</span></code> 绑定模块对象到当前作用域（默认名为末段标识符）</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">a.b</span> <span class="pre">as</span> <span class="pre">x</span></code> 使用别名绑定模块对象</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">use</span> <span class="pre">a.b.{x,</span> <span class="pre">y</span> <span class="pre">as</span> <span class="pre">z}</span></code> 导入符号；若与当前作用域重名则编译报错</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">print</span></code> 默认可见，与 <code class="docutils literal notranslate"><span class="pre">std.io.print</span></code> 指向同一实现；显式局部绑定可遮蔽短名。该规则不把数学函数注入当前作用域</p></li>
 </ul>
 </section>
-<section id="id13">
-<h4>3.2 调用约定<a class="headerlink" href="#id13" title="链接到此标题。">¶</a></h4>
+<section id="id12">
+<h4>3.2 调用约定<a class="headerlink" href="#id12" title="链接到此标题。">¶</a></h4>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>let y = math.sin(math.pi / 2)
 let detA = la.det(A)
 </pre></div>
@@ -148,12 +150,12 @@ let detA = la.det(A)
 <li><p>模块函数调用统一使用 <code class="docutils literal notranslate"><span class="pre">module.func(args...)</span></code></p></li>
 <li><p>对 <code class="docutils literal notranslate"><span class="pre">use</span></code> 导入的符号可直接调用</p></li>
 <li><p>标准库函数以纯函数语义为默认，参数只读</p></li>
-<li><p>参数绑定、具名实参与源码顺序求值遵循 LSR-000 <a class="footnote-reference brackets" href="#id41" id="id14" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>；绑定完成后检查值约束</p></li>
+<li><p>参数绑定、具名实参与源码顺序求值遵循 LSR-000 <a class="footnote-reference brackets" href="#id46" id="id13" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a>；绑定完成后检查值约束</p></li>
 <li><p>容器保持值语义；参数只读不代表返回值与输入具有可观察的共享身份</p></li>
 </ul>
 </section>
-<section id="id15">
-<h4>3.3 <code class="docutils literal notranslate"><span class="pre">.</span></code> 规则<a class="headerlink" href="#id15" title="链接到此标题。">¶</a></h4>
+<section id="id14">
+<h4>3.3 <code class="docutils literal notranslate"><span class="pre">.</span></code> 规则<a class="headerlink" href="#id14" title="链接到此标题。">¶</a></h4>
 <p><code class="docutils literal notranslate"><span class="pre">.</span></code> 用于命名空间路径与成员访问；<code class="docutils literal notranslate"><span class="pre">import</span></code>/<code class="docutils literal notranslate"><span class="pre">use</span></code> 中路径与符号选择均使用 <code class="docutils literal notranslate"><span class="pre">.</span></code>。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import std.math
 use std.math.{sin, cos, pi}
@@ -168,6 +170,26 @@ let b = sin(pi / 2)        # 通过 use 导入后可直接访问
 <li><p>运行期表达式的 <code class="docutils literal notranslate"><span class="pre">a.b</span></code> 表示成员访问（模块对象、表、对象）</p></li>
 </ul>
 </section>
+<section id="std-io-print">
+<h4>3.4 <code class="docutils literal notranslate"><span class="pre">std.io.print</span></code><a class="headerlink" href="#std-io-print" title="链接到此标题。">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">print</span></code> 把零个或多个位置实参显示到标准输出，结果为 <code class="docutils literal notranslate"><span class="pre">null</span></code>。各位置可以不同类型。只在相邻值之间写入 <code class="docutils literal notranslate"><span class="pre">sep</span></code>，最后写入一次 <code class="docutils literal notranslate"><span class="pre">end</span></code>。两者都是可选的具名 <code class="docutils literal notranslate"><span class="pre">text</span></code> 实参，默认分别为一个空格和一个换行符。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>print()
+print("进度: 50% {处理中}", end="")
+print("坐标", (1/3, 2), ["甲", "乙"], sep=": ")
+std.io.print(true, null, sep=", ", end="\n")
+</pre></div>
+</div>
+<p>没有位置实参时只写入 <code class="docutils literal notranslate"><span class="pre">end</span></code>，所以 <code class="docutils literal notranslate"><span class="pre">print()</span></code> 输出一个换行。所有实参包括 <code class="docutils literal notranslate"><span class="pre">sep</span></code>、<code class="docutils literal notranslate"><span class="pre">end</span></code> 按源码顺序从左到右各求值一次。位置实参中的文本始终是待显示的值；<code class="docutils literal notranslate"><span class="pre">%</span></code> 和花括号没有格式指令含义。显式格式控制可使用 <code class="docutils literal notranslate"><span class="pre">printf</span></code>，普通输出无需格式串或预先转成文本。</p>
+<p>显示规则：</p>
+<ul class="simple">
+<li><p>顶层文本原样写出；元组、数组、表等容器中的文本使用引号并转义特殊字符。布尔值、空值、固定状态和错误值显示各自的内容</p></li>
+<li><p>精确数按其数学内容显示，近似数直接显示已存数值。工作精度保留在值中，普通输出省略精度后缀。显示不先转换为机器浮点数</p></li>
+<li><p>关系、带条件值、未求值操作和带余项的级数显示相应数学形式，保留条件的作用范围、操作及余项，不显示内部表示</p></li>
+<li><p>递归显示元组、数组、表、向量和矩阵，保留分组和形状。集合可显示为有限列举、区间及其并、参数族或条件集 <a class="footnote-reference brackets" href="#id50" id="id15" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>；不展开无限集合</p></li>
+<li><p>函数等运行时值使用描述性文本，不执行该值。显示本身不触发化简、近似、等价证明或条件证明</p></li>
+</ul>
+<p>显示面向阅读，不保证输出可重新解析。保存和恢复精确表达式使用 <code class="docutils literal notranslate"><span class="pre">std.cas.serialize_expr</span></code> 和 <code class="docutils literal notranslate"><span class="pre">std.cas.parse_serialized_expr</span></code>，不以显示文本代替序列化数据。</p>
+</section>
 </section>
 <section id="id16">
 <h3>4. 数学系统<a class="headerlink" href="#id16" title="链接到此标题。">¶</a></h3>
@@ -181,18 +203,18 @@ let b = sin(pi / 2)        # 通过 use 导入后可直接访问
 仍无法确定报告 <code class="docutils literal notranslate"><span class="pre">Inconclusive</span></code>。整数索引、尺寸、随机种子等还必须可具体求值，
 不能只凭底层小整数表示或符号整数性决定可用性。
 函数值的参数和值返回仍检查完整约束及量纲契约；不能因底层 <code class="docutils literal notranslate"><span class="pre">num</span></code> 相同而放宽受约束参数。</p>
-<p>数学 API 默认精确、保域，支持的数学运算可返回未求值式，不自动把精确输入改成浮点数。
-在已声明数学调用的支持域内，精确算法尚不能完成或成立条件未决时保留调用；
-确定无定义的运算报告错误。普通副作用函数、未绑定名称及参数错误不得借此自动延迟。
+<p>数学 API 直接返回声明的数学值或容器，不要求调用方检查成功状态或取出载荷。固定多个输出按位置组成一个元组 <a class="footnote-reference brackets" href="#id54" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>。数学运算默认精确、保域，不自动把精确输入改成浮点数。
+支持域内，结果的必要条件随值传播；暂未求完的操作可作为数学表达式继续参与运算 <a class="footnote-reference brackets" href="#id52" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>。返回带条件的值不要求先证明全部条件。
+参数错误、确定无定义、取消和执行失败沿错误路径传播。普通副作用函数和未绑定名称不得自动延迟。
 <code class="docutils literal notranslate"><span class="pre">sym</span></code> 默认复数标量，实性、正性和整数性由假设或约束提供。
 复数平方根、对数和非整数幂采用单值主值；全部根和解由集合求解接口表达。
 复数没有无条件的实数顺序；取整、排序、分位数和区间判定须满足相应实数域及顺序条件。</p>
-<p>默认化简保留原定义域。<code class="docutils literal notranslate"><span class="pre">x/x</span></code>、<code class="docutils literal notranslate"><span class="pre">0*(1/x)</span></code> 的消去须有局部非零及定义性前提；
-显式形式代数入口见 <code class="docutils literal notranslate"><span class="pre">std.cas.simplify_formal</span></code> <a class="footnote-reference brackets" href="#id47" id="id17" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>，不得把它当成普通数学调用的默认策略。</p>
+<p>默认化简保留原定义域。消去 <code class="docutils literal notranslate"><span class="pre">x/x</span></code>、<code class="docutils literal notranslate"><span class="pre">0*(1/x)</span></code> 时须证明或随结果保留局部非零及定义性前提 <a class="footnote-reference brackets" href="#id52" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>。</p>
 <section id="std-math">
 <h4>4.1 <code class="docutils literal notranslate"><span class="pre">std.math</span></code><a class="headerlink" href="#std-math" title="链接到此标题。">¶</a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">std.math</span></code> 的复数常量与复数函数语义见 LSR-010 <a class="footnote-reference brackets" href="#id46" id="id18" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>。<code class="docutils literal notranslate"><span class="pre">pi</span></code>、<code class="docutils literal notranslate"><span class="pre">e</span></code>、<code class="docutils literal notranslate"><span class="pre">phi</span></code>
-是精确数学常量，不是隐藏的机器浮点近似。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.math</span></code> 的复数常量与复数函数语义见 LSR-010 <a class="footnote-reference brackets" href="#id51" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>6<span class="fn-bracket">]</span></a>。<code class="docutils literal notranslate"><span class="pre">pi</span></code>、<code class="docutils literal notranslate"><span class="pre">e</span></code>、<code class="docutils literal notranslate"><span class="pre">phi</span></code>
+是精确只读常量，直接按名称取值，不带调用括号。初等函数对数值和符号式采用同一数学语义，不在 <code class="docutils literal notranslate"><span class="pre">std.cas</span></code> 另设同义入口。</p>
+<p><code class="docutils literal notranslate"><span class="pre">isqrt(n)</span></code> 返回非负整数平方根的下取整。<code class="docutils literal notranslate"><span class="pre">parse_rational(text)</span></code> 把十进制文本精确转换为分数，末尾括号标出循环节。<code class="docutils literal notranslate"><span class="pre">prime_factors(n)</span></code> 返回正整数的质因子与指数对数组及正因数个数。<code class="docutils literal notranslate"><span class="pre">trailing_zeros(n,</span> <span class="pre">radix)</span></code> 计算非零整数在指定进制下的末尾零位数。质因数分解的输入和进制须能用 64 位无符号整数表示，进制至少为 2。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>函数</p></th>
@@ -250,62 +272,89 @@ let b = sin(pi / 2)        # 通过 use 导入后可直接访问
 <td><p>反正切</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">floor</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">floor(x</span> <span class="pre">real)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">floor(value</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>向下取整</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ceil</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">ceil(x</span> <span class="pre">real)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">ceil(value</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>向上取整</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">round</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">round(x</span> <span class="pre">real)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">round(value</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>舍入到最近整数，同距时远离零</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">clamp</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">clamp(x</span> <span class="pre">real,</span> <span class="pre">lo</span> <span class="pre">real,</span> <span class="pre">hi</span> <span class="pre">real)</span> <span class="pre">-&gt;</span> <span class="pre">real</span></code></p></td>
-<td><p>截断到有序实区间，要求 <code class="docutils literal notranslate"><span class="pre">lo</span> <span class="pre">&lt;=</span> <span class="pre">hi</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">clamp(value</span> <span class="pre">num,</span> <span class="pre">lower</span> <span class="pre">num,</span> <span class="pre">upper</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p>截断到有序实区间，要求 <code class="docutils literal notranslate"><span class="pre">lower</span> <span class="pre">&lt;=</span> <span class="pre">upper</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">approximate</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">approximate(value</span> <span class="pre">num,</span> <span class="pre">precision</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
-<td><p>显式请求目标十进制有效位数；两个参数均必需</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">evalf</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">evalf(value</span> <span class="pre">num,</span> <span class="pre">precision</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p>以指定十进制有效位数近似，默认在结果端舍入</p></td>
 </tr>
 </tbody>
 </table>
-<p><code class="docutils literal notranslate"><span class="pre">approximate</span></code> 是精确数学进入近似计算的显式入口；通过 <code class="docutils literal notranslate"><span class="pre">use</span></code> 导入后可直接调用。
-<code class="docutils literal notranslate"><span class="pre">precision</span></code> 必须是可具体求值的正整数，表示目标十进制有效位数，
-不是字节数、二进制位数、显示小数位数或量纲。不提供省略精度的一参形式；
-下例的 100 是显式实参，不是默认参数。具名实参采用普通调用规则：</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.math.{approximate}
+<p>其他常用名称：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">atan2(y,</span> <span class="pre">x)</span></code>、<code class="docutils literal notranslate"><span class="pre">sinh</span></code>、<code class="docutils literal notranslate"><span class="pre">cosh</span></code>、<code class="docutils literal notranslate"><span class="pre">tanh</span></code> 和 <code class="docutils literal notranslate"><span class="pre">asinh</span></code>、<code class="docutils literal notranslate"><span class="pre">acosh</span></code>、<code class="docutils literal notranslate"><span class="pre">atanh</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">exp2</span></code>、<code class="docutils literal notranslate"><span class="pre">expm1</span></code>、<code class="docutils literal notranslate"><span class="pre">log2</span></code>、<code class="docutils literal notranslate"><span class="pre">log1p</span></code>、<code class="docutils literal notranslate"><span class="pre">hypot</span></code>；<code class="docutils literal notranslate"><span class="pre">log(x)</span></code> 仅表示自然对数，指定底数可用 <code class="docutils literal notranslate"><span class="pre">log(x,</span> <span class="pre">base)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">complex</span></code>、<code class="docutils literal notranslate"><span class="pre">re</span></code>、<code class="docutils literal notranslate"><span class="pre">im</span></code>、<code class="docutils literal notranslate"><span class="pre">conj</span></code>；<code class="docutils literal notranslate"><span class="pre">isfinite</span></code>、<code class="docutils literal notranslate"><span class="pre">isinf</span></code>、<code class="docutils literal notranslate"><span class="pre">isnan</span></code> 和显式容差比较 <code class="docutils literal notranslate"><span class="pre">isclose</span></code></p></li>
+</ul>
+<section id="evalf">
+<h5>4.1.1 <code class="docutils literal notranslate"><span class="pre">evalf</span></code> 的精度与舍入<a class="headerlink" href="#evalf" title="链接到此标题。">¶</a></h5>
+<p><code class="docutils literal notranslate"><span class="pre">precision</span></code> 必须显式给出，是可具体求值的正整数，表示目标十进制有效位数，不是小数点后位数或二进制位数。可选文本参数 <code class="docutils literal notranslate"><span class="pre">mode</span></code> 只接受以下两种值，其他值报 <code class="docutils literal notranslate"><span class="pre">InvalidArgument</span></code>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;final&quot;</span></code> （默认）：对给定表达式求值，在结果端按目标精度舍入</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&quot;step&quot;</span></code>：使用目标工作精度逐步求值，中间运算的舍入会影响最终结果</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">std.cas.eval_real</span></code> 和 <code class="docutils literal notranslate"><span class="pre">std.cas.eval_complex</span></code> 先代入参数，再按最终舍入规则求值。复数的实部和虚部分别按目标有效位数舍入。对消减严重的表达式，求值器可保留精确中间值或提高内部精度；无法确定目标有效位数时报告求值失败。已经舍入的输入只保留其存储值。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.math.{evalf}
+use std.special.{zeta}
 
-let third = approximate(1/3, precision=100)
+let z = zeta(100)
+print(evalf(z, 45))
+print(evalf(z, precision=45, mode="final"))
+print(evalf(z, 45, mode="step"))
 </pre></div>
 </div>
-<p>成功时按请求工作精度计算支持的可求值部分，保留近似标记和目标工作精度；
-未知符号部分仍保留，不用默认值补齐。不能在所请求精度下完成时必须报告错误，
-不得以机器双精度冒充高精度成功。不保证正确舍入或认证误差界，
-误差估计与认证接口是可选扩展。已有近似输入提高工作精度不会恢复已丢失的信息。</p>
+<p>前两次调用相同；本例中最终舍入结果的末三位是 <code class="docutils literal notranslate"><span class="pre">101</span></code>，逐步求值为 <code class="docutils literal notranslate"><span class="pre">103</span></code>。两条路径不保证逐位一致。<code class="docutils literal notranslate"><span class="pre">round</span></code> 仍舍入到整数，不负责精度选择。</p>
+<p>成功时保留近似标记和目标工作精度；未知符号部分仍保留，不用默认值补齐。不能满足所请求的精度契约时必须报告错误，不得以机器双精度冒充高精度成功。目标位数本身不保证正确舍入或认证误差界。提高已有近似输入的工作精度不会恢复丢失的信息。</p>
 <p>包含近似操作数的该次数学运算采用参与近似值中的最高工作精度，
 其可求值的精确子项按需要数值化；尚未绑定或暂不可求值的符号部分保留。
 其他未参与该次运算的精确值保持原值。精确/近似比较无损比较现有存储数值，
 不先舍入，也不引入容差；结论仅关于表示值，不把显示小数重新解析成原式的精确值。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.math.{approximate, sqrt}
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.math.{evalf, sqrt}
 
-let a = approximate(sqrt(2), precision=100)
+let a = evalf(sqrt(2), precision=100, mode="step")
 let mixed = a + sqrt(3)
 </pre></div>
 </div>
 <p>在支持的可求值域内，<code class="docutils literal notranslate"><span class="pre">mixed</span></code> 按 100 位十进制工作精度近似求值；
 表达式中的 <code class="docutils literal notranslate"><span class="pre">sqrt(3)</span></code> 按需要参与该次计算，既有精确值不被原地改写。</p>
-<p><code class="docutils literal notranslate"><span class="pre">approximate</span></code> 对数学向量/矩阵按相同规则逐元素作用，保留形状及静态量纲；
-它不把数学容器变为普通数组，也不改变单位。其对应重载的参数和结果基本类型均保持
-<code class="docutils literal notranslate"><span class="pre">vector&lt;num&gt;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">matrix&lt;num&gt;</span></code>。</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>func approximate(value vector&lt;num&gt;, precision int) -&gt; vector&lt;num&gt;
-func approximate(value matrix&lt;num&gt;, precision int) -&gt; matrix&lt;num&gt;
+<p><code class="docutils literal notranslate"><span class="pre">evalf</span></code> 的两种模式对数学向量和矩阵逐元素作用，保留容器类型、形状及静态量纲，不把数学容器变为普通数组。张量和带运行期单位的量也保留各自的类型和单位。下列形式中的 <code class="docutils literal notranslate"><span class="pre">mode</span></code> 均可省略，此时按 <code class="docutils literal notranslate"><span class="pre">&quot;final&quot;</span></code> 处理：</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>func evalf(value num, precision int, mode text) -&gt; num
+func evalf(value vector&lt;num&gt;, precision int, mode text) -&gt; vector&lt;num&gt;
+func evalf(value matrix&lt;num&gt;, precision int, mode text) -&gt; matrix&lt;num&gt;
+func evalf(value tensor&lt;num&gt;, precision int, mode text) -&gt; tensor&lt;num&gt;
+func evalf(value quantity&lt;num&gt;, precision int, mode text) -&gt; quantity&lt;num&gt;
 </pre></div>
 </div>
 </section>
+<section id="std-special">
+<h5>4.1.2 <code class="docutils literal notranslate"><span class="pre">std.special</span></code><a class="headerlink" href="#std-special" title="链接到此标题。">¶</a></h5>
+<p><code class="docutils literal notranslate"><span class="pre">std.special</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">gamma</span></code>、<code class="docutils literal notranslate"><span class="pre">digamma</span></code>、<code class="docutils literal notranslate"><span class="pre">zeta</span></code>、<code class="docutils literal notranslate"><span class="pre">erf</span></code>、<code class="docutils literal notranslate"><span class="pre">erfc</span></code>、<code class="docutils literal notranslate"><span class="pre">Si</span></code>、<code class="docutils literal notranslate"><span class="pre">Ci</span></code>、<code class="docutils literal notranslate"><span class="pre">Ei</span></code>、<code class="docutils literal notranslate"><span class="pre">E1</span></code> 和 <code class="docutils literal notranslate"><span class="pre">li</span></code> 接受实数和复数。<code class="docutils literal notranslate"><span class="pre">gamma</span></code> 和 <code class="docutils literal notranslate"><span class="pre">digamma</span></code> 在非正整数处有极点，<code class="docutils literal notranslate"><span class="pre">zeta</span></code> 在 1 处有极点。实数 <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">&gt;</span> <span class="pre">0</span></code> 时，<code class="docutils literal notranslate"><span class="pre">Ei(-x)</span> <span class="pre">=</span> <span class="pre">-E1(x)</span></code> 取实主值。<code class="docutils literal notranslate"><span class="pre">li(x)</span></code> 取未平移的 <code class="docutils literal notranslate"><span class="pre">Ei(log(x))</span></code>，在 0 和 1 处无定义。</p>
+<p><code class="docutils literal notranslate"><span class="pre">bessel_j(order,</span> <span class="pre">value,</span> <span class="pre">precision)</span></code> 对非负整数阶和有限实数值计算第一类贝塞尔函数，按 <code class="docutils literal notranslate"><span class="pre">precision</span></code> 指定的十进制有效位数舍入。</p>
+<p><code class="docutils literal notranslate"><span class="pre">E1</span></code>、<code class="docutils literal notranslate"><span class="pre">Ci</span></code> 沿负实轴取主对数分支。实数输入需要复值时取割线上侧，复数输入的虚部带符号零区分两侧。<code class="docutils literal notranslate"><span class="pre">lambert_w</span></code> 和 <code class="docutils literal notranslate"><span class="pre">lambert_w_negative_one</span></code> 分别取第 0 支和第 −1 支。<code class="docutils literal notranslate"><span class="pre">elliptic_k</span></code> 和 <code class="docutils literal notranslate"><span class="pre">elliptic_e</span></code> 使用参数 <code class="docutils literal notranslate"><span class="pre">m</span> <span class="pre">=</span> <span class="pre">k^2</span></code>，割线从 1 沿实轴延至正无穷。</p>
+</section>
+</section>
 <section id="std-linalg">
 <h4>4.2 <code class="docutils literal notranslate"><span class="pre">std.linalg</span></code><a class="headerlink" href="#std-linalg" title="链接到此标题。">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">std.linalg.least_squares(A,</span> <span class="pre">b)</span></code> 在残差二范数最小的解中取二范数最小的解，适用于矩形矩阵和秩亏矩阵。结果 <code class="docutils literal notranslate"><span class="pre">x</span></code> 满足 <code class="docutils literal notranslate"><span class="pre">Aᴴ(Ax-b)</span> <span class="pre">=</span> <span class="pre">0</span></code> 且与 <code class="docutils literal notranslate"><span class="pre">A</span></code> 的核正交，<code class="docutils literal notranslate"><span class="pre">Aᴴ</span></code> 表示共轭转置。向量右端返回向量；矩阵右端逐列求解，返回矩阵。精确输入保留精确结果，近似输入在最终结果处舍入。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.sparse.stored_count</span></code> 统计存储位置，包括显式零；<code class="docutils literal notranslate"><span class="pre">nonzero_count</span></code> 只统计非零值，零性未决时报告 <code class="docutils literal notranslate"><span class="pre">Inconclusive</span></code>。<code class="docutils literal notranslate"><span class="pre">rank(A)</span></code> 返回存储值的精确秩。<code class="docutils literal notranslate"><span class="pre">lu(A)</span></code> 返回满足 <code class="docutils literal notranslate"><span class="pre">P</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">L</span> <span class="pre">U</span></code> 的 <code class="docutils literal notranslate"><span class="pre">(P,</span> <span class="pre">L,</span> <span class="pre">U)</span></code>。<code class="docutils literal notranslate"><span class="pre">qr(A)</span></code> 返回满足 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">Q</span> <span class="pre">R</span></code> 的 <code class="docutils literal notranslate"><span class="pre">(Q,</span> <span class="pre">R)</span></code>，正交列数等于秩；零矩阵用一个单位列和一行零表示。<code class="docutils literal notranslate"><span class="pre">qr_solve(A,</span> <span class="pre">b)</span></code> 返回实矩阵的最小范数最小二乘解，包括秩亏情形。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.sparse.svd(A,</span> <span class="pre">sweeps,</span> <span class="pre">precision)</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">(U,</span> <span class="pre">s,</span> <span class="pre">Vt)</span></code>，满足 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">≈</span> <span class="pre">U</span> <span class="pre">diag(s)</span> <span class="pre">Vt</span></code>，奇异值降序排列。<code class="docutils literal notranslate"><span class="pre">diagnostics(A,</span> <span class="pre">tolerance,</span> <span class="pre">sweeps,</span> <span class="pre">precision)</span></code> 返回有效秩、使用的阈值和二范数条件数。有效秩只计严格超过阈值的奇异值；容差非正时，阈值取 <code class="docutils literal notranslate"><span class="pre">max(m,n)</span> <span class="pre">*</span> <span class="pre">10^(1-precision)</span> <span class="pre">*</span> <span class="pre">max(s)</span></code>。有效秩小于 <code class="docutils literal notranslate"><span class="pre">min(m,n)</span></code> 时条件数为正无穷。</p>
+<p>稀疏迭代法返回 <code class="docutils literal notranslate"><span class="pre">(解,</span> <span class="pre">是否收敛,</span> <span class="pre">迭代次数,</span> <span class="pre">初始残差范数,</span> <span class="pre">最终残差范数,</span> <span class="pre">诊断)</span></code>。诊断为 <code class="docutils literal notranslate"><span class="pre">(停止原因,</span> <span class="pre">解范数,</span> <span class="pre">正规残差范数,</span> <span class="pre">算子范数估计,</span> <span class="pre">条件数估计)</span></code>，缺少的量用 <code class="docutils literal notranslate"><span class="pre">null</span></code> 表示。<code class="docutils literal notranslate"><span class="pre">lsqr</span></code> 和 <code class="docutils literal notranslate"><span class="pre">lsmr</span></code> 从零开始求最小范数解；算子形式同时接收正向和转置乘法。<code class="docutils literal notranslate"><span class="pre">stationary</span></code> 表示正规残差达标，允许原残差非零。投影条件数估计只描述迭代所及的子空间。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.tensor.sum_axis(t,</span> <span class="pre">axes,</span> <span class="pre">keepdims)</span></code> 的轴从 0 开始，可传单个轴或互异轴的数组。默认去掉归约轴，全部归约得到标量；<code class="docutils literal notranslate"><span class="pre">keepdims=true</span></code> 保留这些轴，长度为 1。空和为 0。逐元素运算从末轴对齐，长度为 1 的轴可广播。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.optimize.levenberg_marquardt</span></code> 最小化残差平方和的一半。残差数和变量数可以不同，雅可比矩阵每行对应一个残差、每列对应一个变量。初值后可传上下界向量。返回 <code class="docutils literal notranslate"><span class="pre">(解,</span> <span class="pre">是否收敛,</span> <span class="pre">迭代次数,</span> <span class="pre">残差范数,</span> <span class="pre">停止原因)</span></code>；非零残差处可按投影梯度判定驻点。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.optimize.maximize_linear((p,</span> <span class="pre">q),</span> <span class="pre">constraints,</span> <span class="pre">domain)</span></code> 在有界可行域上最大化 <code class="docutils literal notranslate"><span class="pre">p*x</span> <span class="pre">+</span> <span class="pre">q*y</span></code>。约束三元组 <code class="docutils literal notranslate"><span class="pre">(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> 表示 <code class="docutils literal notranslate"><span class="pre">a*x</span> <span class="pre">+</span> <span class="pre">b*y</span> <span class="pre">&lt;=</span> <span class="pre">c</span></code>。返回最大值和点数组：<code class="docutils literal notranslate"><span class="pre">&quot;Real&quot;</span></code> 给出最优面的顶点，<code class="docutils literal notranslate"><span class="pre">&quot;Integer&quot;</span></code> 给出全部最优格点。不可行时返回 <code class="docutils literal notranslate"><span class="pre">null</span></code>。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>函数</p></th>
@@ -315,69 +364,78 @@ func approximate(value matrix&lt;num&gt;, precision int) -&gt; matrix&lt;num&gt;
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">shape</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">shape(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">vector&lt;int&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">shape(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">vector&lt;num&gt;</span></code></p></td>
 <td><p>返回维度 <code class="docutils literal notranslate"><span class="pre">[rows,</span> <span class="pre">cols]</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">transpose</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">transpose(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">transpose(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">matrix&lt;num&gt;</span></code></p></td>
 <td><p>非共轭转置</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">adjoint</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">adjoint(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">adjoint(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">matrix&lt;num&gt;</span></code></p></td>
 <td><p>共轭转置</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">det</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">det(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">det(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>行列式（方阵）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">inv</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">inv(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">inv(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">matrix&lt;num&gt;</span></code></p></td>
 <td><p>矩阵逆（方阵）</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rank</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">rank(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">rank(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
 <td><p>矩阵秩</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">trace</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">trace(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">trace(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>迹</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">solve_left</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">solve_left(A</span> <span class="pre">matrix,</span> <span class="pre">B</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">solve_left(lhs</span> <span class="pre">matrix&lt;num&gt;,</span> <span class="pre">rhs</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">matrix&lt;num&gt;</span></code></p></td>
 <td><p>解 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">X</span> <span class="pre">=</span> <span class="pre">B</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">solve_right</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">solve_right(B</span> <span class="pre">matrix,</span> <span class="pre">A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">matrix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">solve_right(lhs</span> <span class="pre">matrix&lt;num&gt;,</span> <span class="pre">rhs</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">matrix&lt;num&gt;</span></code></p></td>
 <td><p>解 <code class="docutils literal notranslate"><span class="pre">X</span> <span class="pre">A</span> <span class="pre">=</span> <span class="pre">B</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">eig</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">eig(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">(matrix,</span> <span class="pre">matrix)</span></code></p></td>
-<td><p>按顺序返回（特征向量矩阵，特征值对角矩阵）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">eig(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">(vector&lt;num&gt;,</span> <span class="pre">matrix&lt;num&gt;?)</span></code></p></td>
+<td><p>特征值向量和对应的特征向量矩阵；不请求特征向量时第二项为 <code class="docutils literal notranslate"><span class="pre">null</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svd</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">svd(A</span> <span class="pre">matrix)</span> <span class="pre">-&gt;</span> <span class="pre">(matrix,</span> <span class="pre">matrix,</span> <span class="pre">matrix)</span></code></p></td>
-<td><p>按顺序返回 <code class="docutils literal notranslate"><span class="pre">(U,</span> <span class="pre">S,</span> <span class="pre">V)</span></code>，满足 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">=</span> <span class="pre">U</span> <span class="pre">S</span> <span class="pre">V*</span></code>，其中 <code class="docutils literal notranslate"><span class="pre">V*</span></code> 为共轭转置</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">svd(value</span> <span class="pre">matrix&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">(matrix&lt;num&gt;,</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">matrix&lt;num&gt;)</span></code></p></td>
+<td><p>按顺序返回 <code class="docutils literal notranslate"><span class="pre">(U,</span> <span class="pre">s,</span> <span class="pre">Vt)</span></code>，<code class="docutils literal notranslate"><span class="pre">s</span></code> 为奇异值向量，右因子 <code class="docutils literal notranslate"><span class="pre">Vt</span></code> 已转置</p></td>
 </tr>
 </tbody>
 </table>
+<p>向量点积使用 <code class="docutils literal notranslate"><span class="pre">dot</span></code>，单位矩阵、对角矩阵和伪逆分别使用 <code class="docutils literal notranslate"><span class="pre">eye</span></code>、<code class="docutils literal notranslate"><span class="pre">diag</span></code>、<code class="docutils literal notranslate"><span class="pre">pinv</span></code>。常用分解使用 <code class="docutils literal notranslate"><span class="pre">lu</span></code>、<code class="docutils literal notranslate"><span class="pre">qr</span></code>、<code class="docutils literal notranslate"><span class="pre">chol</span></code>、<code class="docutils literal notranslate"><span class="pre">eig</span></code>、<code class="docutils literal notranslate"><span class="pre">svd</span></code>。数值特征分解和奇异值分解是显式数值请求，不能替代 <code class="docutils literal notranslate"><span class="pre">std.cas.symbolic_matrix</span></code> 的精确分解。
+<code class="docutils literal notranslate"><span class="pre">eig(value,</span> <span class="pre">symmetric,</span> <span class="pre">vectors,</span> <span class="pre">maximum_iterations,</span> <span class="pre">precision)</span></code> 可指定是否对称、是否请求特征向量、最大迭代次数和精度；<code class="docutils literal notranslate"><span class="pre">svd(value,</span> <span class="pre">maximum_sweeps,</span> <span class="pre">precision)</span></code> 可指定最大扫描次数和精度。</p>
 <p>语义对齐：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">solve_left(A,</span> <span class="pre">B)</span></code> 与运算符 <code class="docutils literal notranslate"><span class="pre">A</span> <span class="pre">\</span> <span class="pre">B</span></code> 等价</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">solve_right(B,</span> <span class="pre">A)</span></code> 与运算符 <code class="docutils literal notranslate"><span class="pre">B</span> <span class="pre">/</span> <span class="pre">A</span></code> （矩阵语义）等价</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">eig</span></code> 与 <code class="docutils literal notranslate"><span class="pre">svd</span></code> 的各分量按固定位置组成单个元组 <a class="footnote-reference brackets" href="#id49" id="id19" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a></p></li>
-<li><p>精确输入默认走精确数学语义，不能因选用数值后端而隐式调用 <code class="docutils literal notranslate"><span class="pre">approximate</span></code>；
+<li><p><code class="docutils literal notranslate"><span class="pre">eig</span></code> 与 <code class="docutils literal notranslate"><span class="pre">svd</span></code> 的各分量按固定位置组成单个元组 <a class="footnote-reference brackets" href="#id54" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>；重构奇异值分解使用 <code class="docutils literal notranslate"><span class="pre">U</span></code>、由 <code class="docutils literal notranslate"><span class="pre">s</span></code> 构成的对角因子及 <code class="docutils literal notranslate"><span class="pre">Vt</span></code>，不再次转置末项</p></li>
+<li><p>对称矩阵的 <code class="docutils literal notranslate"><span class="pre">eig</span></code> 按特征值升序返回，特征向量按列对应。一般矩阵的特征值可以是复数</p></li>
+<li><p>精确接口不能因选用数值后端而隐式调用 <code class="docutils literal notranslate"><span class="pre">evalf</span></code>；
 只能近似求解的接口须明确要求近似输入或显式近似请求，不能静默降精度</p></li>
 <li><p>奇异性或分支条件未决时保留所支持的数学调用；已证明奇异时报告 <code class="docutils literal notranslate"><span class="pre">SingularMatrix</span></code></p></li>
 </ul>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import std.linalg
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.linalg.{eig, svd}
+use std.cas.symbolic_matrix.{jordan}
 
-let (eigenvectors, eigenvalues) = linalg.eig(A)
-let (U, S, V) = linalg.svd(A)
+let A = mat[2, 1; 1, 2]
+let (values, vectors) = eig(A)
+let (U, s, Vt) = svd(A)
+let (P, J) = jordan(A)
+print(values, s, J)
 </pre></div>
 </div>
 </section>
 <section id="std-stats">
 <h4>4.3 <code class="docutils literal notranslate"><span class="pre">std.stats</span></code><a class="headerlink" href="#std-stats" title="链接到此标题。">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">uniform_order_mean(lower,</span> <span class="pre">upper,</span> <span class="pre">count,</span> <span class="pre">rank)</span></code> 计算独立同分布均匀样本按升序排列后第 <code class="docutils literal notranslate"><span class="pre">rank</span></code> 个值的期望。端点是有限实数且 <code class="docutils literal notranslate"><span class="pre">lower</span> <span class="pre">&lt;</span> <span class="pre">upper</span></code>，样本数和秩是满足 <code class="docutils literal notranslate"><span class="pre">1</span> <span class="pre">&lt;=</span> <span class="pre">rank</span> <span class="pre">&lt;=</span> <span class="pre">count</span></code> 的正整数。<code class="docutils literal notranslate"><span class="pre">poisson_variance(lambda)</span></code> 给出有限非负参数的泊松分布方差。符号输入保留待证的参数条件。</p>
+<p><code class="docutils literal notranslate"><span class="pre">count_integer_points(predicate,</span> <span class="pre">ranges)</span></code> 统计满足谓词的格点，范围数组中的 <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">lo,</span> <span class="pre">hi)</span></code> 包含两端。可追加各组大小数组，此时每个坐标按从对应组中选取该数量的组合数加权，各组权重相乘。<code class="docutils literal notranslate"><span class="pre">conditional_probability(event,</span> <span class="pre">given,</span> <span class="pre">ranges)</span></code> 按范围内等可能的格点计算条件概率，条件事件概率为零时报告定义域错误。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>函数</p></th>
@@ -387,31 +445,31 @@ let (U, S, V) = linalg.svd(A)
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mean</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">mean(x</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">mean(value</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>均值</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">median</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">median(x</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">median(value</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>中位数</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">var</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">var(x</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">variance</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">variance(value</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>方差</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">std</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">std(x</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stddev</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">stddev(value</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>标准差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quantile</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">quantile(x</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">q</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">quantile(value</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">p</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>分位数</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cov</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">cov(x</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">y</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">cov(lhs</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">rhs</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>协方差</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">corr</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">corr(x</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">y</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">corr(lhs</span> <span class="pre">vector&lt;num&gt;,</span> <span class="pre">rhs</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>相关系数</p></td>
 </tr>
 </tbody>
@@ -428,7 +486,7 @@ let (U, S, V) = linalg.svd(A)
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">seed(s</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">seed(value</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code></p></td>
 <td><p>设置随机种子</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rand</span></code></p></td>
@@ -436,23 +494,23 @@ let (U, S, V) = linalg.svd(A)
 <td><p><code class="docutils literal notranslate"><span class="pre">U(0,1)</span></code> 采样</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">randint</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">randint(lo</span> <span class="pre">int,</span> <span class="pre">hi</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">randint(lower</span> <span class="pre">int,</span> <span class="pre">upper</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">int</span></code></p></td>
 <td><p>区间整数采样</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">normal</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">normal(mu</span> <span class="pre">num,</span> <span class="pre">sigma</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">normal(mean</span> <span class="pre">num,</span> <span class="pre">stddev</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>正态采样</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">choice</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">choice(x</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">choice(values</span> <span class="pre">vector&lt;num&gt;)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
 <td><p>离散采样</p></td>
 </tr>
 </tbody>
 </table>
 <p>随机引擎是有状态的例外，不适用纯函数默认规则。种子和 <code class="docutils literal notranslate"><span class="pre">randint</span></code> 端点须为可具体求值的整数；
-要求 <code class="docutils literal notranslate"><span class="pre">lo</span> <span class="pre">&lt;=</span> <span class="pre">hi</span></code>，整数采样结果是精确整数。<code class="docutils literal notranslate"><span class="pre">rand</span></code> 与 <code class="docutils literal notranslate"><span class="pre">normal</span></code> 是显式分布采样入口，
+要求 <code class="docutils literal notranslate"><span class="pre">lower</span> <span class="pre">&lt;=</span> <span class="pre">upper</span></code>，整数采样结果是精确整数。<code class="docutils literal notranslate"><span class="pre">rand</span></code> 与 <code class="docutils literal notranslate"><span class="pre">normal</span></code> 是显式分布采样入口，
 返回有限精度样本时须保留近似标记及工作精度，并公布采样精度；
-它们不隐式求值或近似符号参数。<code class="docutils literal notranslate"><span class="pre">normal</span></code> 要求可求值实参数且 <code class="docutils literal notranslate"><span class="pre">sigma</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>。</p>
+它们不隐式求值或近似符号参数。<code class="docutils literal notranslate"><span class="pre">normal</span></code> 要求可求值实参数且 <code class="docutils literal notranslate"><span class="pre">stddev</span> <span class="pre">&gt;</span> <span class="pre">0</span></code>。</p>
 </section>
 <section id="std-units">
 <h4>4.5 <code class="docutils literal notranslate"><span class="pre">std.units</span></code><a class="headerlink" href="#std-units" title="链接到此标题。">¶</a></h4>
@@ -470,7 +528,7 @@ let (U, S, V) = linalg.svd(A)
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">strip</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">strip(x</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">num</span></code></p></td>
-<td><p>等价于 <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">as</span> <span class="pre">num</span></code> （见 LSR-008 <a class="footnote-reference brackets" href="#id44" id="id20" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>）</p></td>
+<td><p>等价于 <code class="docutils literal notranslate"><span class="pre">x</span> <span class="pre">as</span> <span class="pre">num</span></code> （见 LSR-008 <a class="footnote-reference brackets" href="#id49" id="id22" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a>）</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">is_dimensionless</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">func</span> <span class="pre">is_dimensionless(x</span> <span class="pre">num)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code></p></td>
@@ -480,20 +538,87 @@ let (U, S, V) = linalg.svd(A)
 </table>
 <p>核心单位转换由 <code class="docutils literal notranslate"><span class="pre">as</span> <span class="pre">&lt;unit&gt;</span></code> 静态检查源和目标量纲，只允许同量纲转换；
 换算因子是精确值时保持精确。<code class="docutils literal notranslate"><span class="pre">strip</span></code> 是 <code class="docutils literal notranslate"><span class="pre">as</span> <span class="pre">num</span></code> 的函数入口，
-先转换为 SI 基准量值再移除单位签名，语义以 LSR-008 <a class="footnote-reference brackets" href="#id44" id="id21" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> 为准。<code class="docutils literal notranslate"><span class="pre">is_dimensionless</span></code> 查询静态量纲，
+先转换为 SI 基准量值再移除单位签名，语义以 LSR-008 <a class="footnote-reference brackets" href="#id49" id="id23" role="doc-noteref"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></a> 为准。<code class="docutils literal notranslate"><span class="pre">is_dimensionless</span></code> 查询静态量纲，
 不根据运行期裸数猜测原单位；已剥离的裸数无需也不能恢复原量纲信息。</p>
 <p>运行期单位文本解析和异量纲动态包装属于可选扩展，不是核心 <code class="docutils literal notranslate"><span class="pre">convert(x,</span> <span class="pre">text)</span></code> 契约。
 扩展须显式携带单位元数据、声明检查与错误规则，不能把同一个静态 <code class="docutils literal notranslate"><span class="pre">num</span></code> 容器
-解释为任意量纲的集合。核心异量纲组合使用静态元组 <a class="footnote-reference brackets" href="#id49" id="id22" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>。</p>
+解释为任意量纲的集合。核心异量纲组合使用静态元组 <a class="footnote-reference brackets" href="#id54" id="id24" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>。</p>
 </section>
 <section id="std-cas">
 <h4>4.6 <code class="docutils literal notranslate"><span class="pre">std.cas</span></code><a class="headerlink" href="#std-cas" title="链接到此标题。">¶</a></h4>
-<p><code class="docutils literal notranslate"><span class="pre">std.cas</span></code> 的数学输入与结果使用 <code class="docutils literal notranslate"><span class="pre">num</span></code>，不另设表达式基本类型。
-<code class="docutils literal notranslate"><span class="pre">substitute</span></code>、<code class="docutils literal notranslate"><span class="pre">match_expr</span></code>、<code class="docutils literal notranslate"><span class="pre">rewrite</span></code>、固定内建 <code class="docutils literal notranslate"><span class="pre">rule</span></code>、
-保域 <code class="docutils literal notranslate"><span class="pre">simplify</span></code> 和显式 <code class="docutils literal notranslate"><span class="pre">simplify_formal</span></code> 由 LSR-016 <a class="footnote-reference brackets" href="#id47" id="id23" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a> 定义。
+<p><code class="docutils literal notranslate"><span class="pre">std.cas</span></code> 使用 <code class="docutils literal notranslate"><span class="pre">num</span></code> 表示数学标量和表达式，不另设表达式基本类型。
+<code class="docutils literal notranslate"><span class="pre">subs</span></code>、<code class="docutils literal notranslate"><span class="pre">match_expr</span></code>、<code class="docutils literal notranslate"><span class="pre">rewrite</span></code>、固定内建 <code class="docutils literal notranslate"><span class="pre">rule</span></code>、
+<code class="docutils literal notranslate"><span class="pre">simplify</span></code> 的条件和求值状态由 LSR-016 <a class="footnote-reference brackets" href="#id52" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a> 定义。
 未解释符号函数必须显式通过 <code class="docutils literal notranslate"><span class="pre">symbolic_function(name</span> <span class="pre">text,</span> <span class="pre">arity</span> <span class="pre">int)</span> <span class="pre">-&gt;</span> <span class="pre">func</span></code>
 构造，返回固定参数个数、参数和结果均为 <code class="docutils literal notranslate"><span class="pre">num</span></code> 的函数；
 普通未绑定函数名仍是名称错误。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">diff</span></code>、<code class="docutils literal notranslate"><span class="pre">integrate</span></code>、<code class="docutils literal notranslate"><span class="pre">limit</span></code>、<code class="docutils literal notranslate"><span class="pre">simplify</span></code> 和 <code class="docutils literal notranslate"><span class="pre">expand</span></code> 返回可继续运算的数学值。<code class="docutils literal notranslate"><span class="pre">derivative</span></code>、<code class="docutils literal notranslate"><span class="pre">primitive</span></code>、<code class="docutils literal notranslate"><span class="pre">integral</span></code> 等显式构造未求值节点的操作与执行求导或积分的操作不同</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">integrate(f,</span> <span class="pre">x)</span></code> 求原函数，<code class="docutils literal notranslate"><span class="pre">integrate(f,</span> <span class="pre">x,</span> <span class="pre">a,</span> <span class="pre">b)</span></code> 从 <code class="docutils literal notranslate"><span class="pre">a</span></code> 积到 <code class="docutils literal notranslate"><span class="pre">b</span></code>。变量可用符号或名称，首参数可另传局部假设，如 <code class="docutils literal notranslate"><span class="pre">integrate(context,</span> <span class="pre">f,</span> <span class="pre">x,</span> <span class="pre">a,</span> <span class="pre">b)</span></code></p></li>
+<li><p>实定积分在内部奇点处分段，各段端点按单侧极限判定收敛。<code class="docutils literal notranslate"><span class="pre">implicit_diff</span></code> 对 <code class="docutils literal notranslate"><span class="pre">F(x,</span> <span class="pre">y)</span> <span class="pre">=</span> <span class="pre">0</span></code> 求导时保留曲线方程和 <code class="docutils literal notranslate"><span class="pre">F_y</span> <span class="pre">!=</span> <span class="pre">0</span></code> 条件</p></li>
+<li><p>单个方程的 <code class="docutils literal notranslate"><span class="pre">solve</span></code> 和表达式求零点的 <code class="docutils literal notranslate"><span class="pre">roots</span></code> 直接返回 <code class="docutils literal notranslate"><span class="pre">set&lt;num&gt;</span></code>，可表示有限解、区间并、参数族、带条件分支或仍以原方程为条件的集合 <a class="footnote-reference brackets" href="#id50" id="id26" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">solve(equations,</span> <span class="pre">variables,</span> <span class="pre">domain)</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">set&lt;vector&lt;num&gt;&gt;</span></code>，坐标按未知量顺序排列。各分量的条件留在相应分量内 <a class="footnote-reference brackets" href="#id50" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.equation_solving</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">groebner_basis(polynomials,</span> <span class="pre">variables)</span></code> 和 <code class="docutils literal notranslate"><span class="pre">reduced_groebner_basis(polynomials,</span> <span class="pre">variables)</span></code> 返回不可变的 <code class="docutils literal notranslate"><span class="pre">basis</span></code>。生成元为有理系数多项式数组 <code class="docutils literal notranslate"><span class="pre">array&lt;num&gt;</span></code>，变量为不重复的符号数组 <code class="docutils literal notranslate"><span class="pre">array&lt;num&gt;</span></code> 或名称数组 <code class="docutils literal notranslate"><span class="pre">array&lt;text&gt;</span></code>，从高到低排列。可追加 <code class="docutils literal notranslate"><span class="pre">order</span> <span class="pre">text</span></code>，取 <code class="docutils literal notranslate"><span class="pre">&quot;Lex&quot;``（默认）、</span></code>&quot;GradedLex&quot;`` 或 <code class="docutils literal notranslate"><span class="pre">&quot;GradedReverseLex&quot;</span></code>。基保留所选单项式序、变量优先级和输入条件</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fglm(b,</span> <span class="pre">variables,</span> <span class="pre">order)</span> <span class="pre">-&gt;</span> <span class="pre">basis</span></code> 对有限维商空间换序，目标变量必须是原变量的一个排列。换序不改变源基。正维理想不能用 FGLM 换序；变量遗漏、重复或引入新变量均报错</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ideal_membership(p,</span> <span class="pre">b)</span> <span class="pre">-&gt;</span> <span class="pre">bool</span></code> 判定多项式是否属于基 <code class="docutils literal notranslate"><span class="pre">b</span></code> 生成的理想。<code class="docutils literal notranslate"><span class="pre">elimination_ideal(b,</span> <span class="pre">count)</span> <span class="pre">-&gt;</span> <span class="pre">set&lt;num&gt;</span></code> 消去优先级最高的前 <code class="docutils literal notranslate"><span class="pre">count</span></code> 个变量，<code class="docutils literal notranslate"><span class="pre">count</span></code> 为从零到变量个数的整数。两者也可用生成元数组和变量数组代替 <code class="docutils literal notranslate"><span class="pre">b</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">polynomials(b)</span> <span class="pre">-&gt;</span> <span class="pre">set&lt;num&gt;</span></code> 只投影多项式并保留条件，不保留单项式序、变量优先级或基的认证。普通集合不能作为 <code class="docutils literal notranslate"><span class="pre">basis</span></code> 使用</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">normal_form(p,</span> <span class="pre">b)</span></code> 按已保存基的变量顺序和单项式序计算正规形。<code class="docutils literal notranslate"><span class="pre">quotient_dimension(b)</span></code> 求对应有限维商代数的向量空间维数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.integer_line(constraints,</span> <span class="pre">variables,</span> <span class="pre">parameters)</span></code> 按变量顺序返回整数解向量。自由参数可用一个符号或符号数组，整数性和联合取值范围保留在条件中。支持有理仿射约束、整除余数和下取整等式。无解时向量为空。<code class="docutils literal notranslate"><span class="pre">predicates(conditions)</span></code> 将可表达为谓词的条件转成可用于求解的关系式数组</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.linalg.smith(A)</span></code> 返回整数矩阵 <code class="docutils literal notranslate"><span class="pre">(D,</span> <span class="pre">U,</span> <span class="pre">V)</span></code>，满足 <code class="docutils literal notranslate"><span class="pre">U*A*V</span> <span class="pre">=</span> <span class="pre">D</span></code>。左右变换幺模，非零对角元为正数，依次整除</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.linalg.hermite(A)</span></code> 返回行 Hermite 标准形和幺模左变换 <code class="docutils literal notranslate"><span class="pre">(H,</span> <span class="pre">U)</span></code>，满足 <code class="docutils literal notranslate"><span class="pre">U*A</span> <span class="pre">=</span> <span class="pre">H</span></code>。主元为正，主元上方的元素非负且小于该主元，零行置底</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.linalg.expm(A[,</span> <span class="pre">precision])</span></code> 计算有限实或复方阵的数值指数。<code class="docutils literal notranslate"><span class="pre">qz(A,B[,</span> <span class="pre">maximum_iterations,</span> <span class="pre">precision])</span></code> 对同阶实方阵返回 <code class="docutils literal notranslate"><span class="pre">(S,T,Q,Z)</span></code>，满足 <code class="docutils literal notranslate"><span class="pre">A=Q*S*Zᵀ</span></code>、<code class="docutils literal notranslate"><span class="pre">B=Q*T*Zᵀ</span></code>，允许 <code class="docutils literal notranslate"><span class="pre">B</span></code> 奇异。两者默认精度为 32 位</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.sparse.eigsh(A,</span> <span class="pre">count,</span> <span class="pre">which,</span> <span class="pre">maximum_iterations,</span> <span class="pre">precision)</span></code> 取实对称稀疏矩阵的部分谱。<code class="docutils literal notranslate"><span class="pre">LA</span></code>、<code class="docutils literal notranslate"><span class="pre">SA</span></code>、<code class="docutils literal notranslate"><span class="pre">LM</span></code> 分别按代数值最大、最小和模最大选取，返回特征值、列特征向量和残差
+第三参数也可传实数 <code class="docutils literal notranslate"><span class="pre">sigma</span></code>，选取最接近该目标的特征值，按距离递增、等距时按特征值递减排列。可省略最后两个参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.optimize.maximize_linear(c,A,b,domain)</span></code> 最大化 <code class="docutils literal notranslate"><span class="pre">cᵀx</span></code>，约束为 <code class="docutils literal notranslate"><span class="pre">Ax</span> <span class="pre">≤</span> <span class="pre">b</span></code>，变量符号自由。返回最优值与一个最优点；不可行返回 <code class="docutils literal notranslate"><span class="pre">null</span></code>，无界返回正无穷与一个可行点</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.ode.solve_ivp(method,rhs,initial,start,times,step,abs_tol,rel_tol,max_steps,precision[,event,direction,terminal])</span></code> 返回采样状态、事件时间与状态对、停止信息。按积分方向定位步内多次过零，方向 -1、0、1 分别选择下降、任意和上升过零。方向 0 也检测孤立相切。终止事件取首个匹配点。有限采样可能漏掉密集根，近零极值受插值与舍入误差影响</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.nonlinear.isolate(f,</span> <span class="pre">x,</span> <span class="pre">lo,</span> <span class="pre">hi,</span> <span class="pre">minimum_width,</span> <span class="pre">maximum_depth,</span> <span class="pre">precision)</span></code> 返回区间数组与覆盖是否完整。每项为 <code class="docutils literal notranslate"><span class="pre">(左端,</span> <span class="pre">右端,</span> <span class="pre">唯一根已证)</span></code>。未能认证的区间仍随结果返回</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.nonlinear.newton</span></code> 和 <code class="docutils literal notranslate"><span class="pre">secant</span></code> 的短调用以 <code class="docutils literal notranslate"><span class="pre">abs_tol</span> <span class="pre">*</span> <span class="pre">abs(f(initial))</span></code> 为残差阈值。在 <code class="docutils literal notranslate"><span class="pre">rel_tol</span></code> 后显式传入 <code class="docutils literal notranslate"><span class="pre">residual_tol</span></code> 时，按该绝对残差阈值判停。两种调用的步长阈值均为 <code class="docutils literal notranslate"><span class="pre">max(abs_tol,</span> <span class="pre">rel_tol*abs(x))</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.equation_solving</span></code> 中，<code class="docutils literal notranslate"><span class="pre">rational_range(f,</span> <span class="pre">x)</span></code> 求实有理函数的值域，<code class="docutils literal notranslate"><span class="pre">floor_partition(f,</span> <span class="pre">x,</span> <span class="pre">k)</span></code> 返回取值及对应自变量集合的配对数组，<code class="docutils literal notranslate"><span class="pre">k</span></code> 为整数周期索引。<code class="docutils literal notranslate"><span class="pre">parameter_values(f,</span> <span class="pre">relation,</span> <span class="pre">x,</span> <span class="pre">a,</span> <span class="pre">quantifier)</span></code> 按照 <code class="docutils literal notranslate"><span class="pre">&quot;forall&quot;</span></code> 或 <code class="docutils literal notranslate"><span class="pre">&quot;exists&quot;</span></code> 量化实变量 <code class="docutils literal notranslate"><span class="pre">x</span></code>，求使 <code class="docutils literal notranslate"><span class="pre">f</span></code> 与零满足指定关系的实参数 <code class="docutils literal notranslate"><span class="pre">a</span></code> 的集合。其他自由参数可保留在集合构造式和实数前提中，参数使首项消失时按降次后的关系判断</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.algebra</span></code> 提供 <code class="docutils literal notranslate"><span class="pre">factor</span></code>、<code class="docutils literal notranslate"><span class="pre">collect</span></code> 等代数操作；<code class="docutils literal notranslate"><span class="pre">std.cas.complex_analysis.residue</span></code> 计算留数；<code class="docutils literal notranslate"><span class="pre">std.cas.calculus.inflection_points</span></code> 返回有序的 <code class="docutils literal notranslate"><span class="pre">array&lt;num&gt;</span></code>；<code class="docutils literal notranslate"><span class="pre">std.cas.symbolic_matrix.jordan</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">(P,</span> <span class="pre">J)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.algebra.factor_mod(f,x,p[,a,m])</span></code> 在素域或以不可约多项式 <code class="docutils literal notranslate"><span class="pre">m(a)</span></code> 定义的有限扩域上分解。<code class="docutils literal notranslate"><span class="pre">factor_extension(f,x,a,m)</span></code> 在对应的有理数扩域上分解。两者返回首项系数与 <code class="docutils literal notranslate"><span class="pre">(首一因子,</span> <span class="pre">重数)</span></code> 数组</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.algebra</span></code> 中，<code class="docutils literal notranslate"><span class="pre">div_mod(p,</span> <span class="pre">q,</span> <span class="pre">x)</span></code> 返回多项式商和余式，<code class="docutils literal notranslate"><span class="pre">real_partial_fractions(f,</span> <span class="pre">x)</span></code> 求实部分分式，<code class="docutils literal notranslate"><span class="pre">ordered_real_roots(equation,</span> <span class="pre">x)</span></code> 返回升序排列的不同实根，<code class="docutils literal notranslate"><span class="pre">isolate_algebraic(value,</span> <span class="pre">x)</span></code> 返回最小多项式与实根隔离区间</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.calculus.global_extrema(f,</span> <span class="pre">x,</span> <span class="pre">domain)</span></code> 返回下确界、全部取值点、上确界、全部取值点；未取到的界对应空点数组。等式约束形式为 <code class="docutils literal notranslate"><span class="pre">global_extrema(f,</span> <span class="pre">equation,</span> <span class="pre">variables)</span></code>，可追加表达式数组和与零比较的关系符数组。每个点按变量顺序列出坐标</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.calculus</span></code> 中，<code class="docutils literal notranslate"><span class="pre">joint_limit(f,</span> <span class="pre">variables,</span> <span class="pre">point)</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">(&quot;exists&quot;,</span> <span class="pre">value)</span></code> 或 <code class="docutils literal notranslate"><span class="pre">(&quot;does</span> <span class="pre">not</span> <span class="pre">exist&quot;,</span> <span class="pre">null)</span></code>，无法判定时报告未决。<code class="docutils literal notranslate"><span class="pre">scalar_potential(field,</span> <span class="pre">variables)</span></code> 按梯度等于给定场的约定求势函数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.special.bessel_j(n,</span> <span class="pre">z)</span></code>、<code class="docutils literal notranslate"><span class="pre">std.stats.factorial(n)</span></code>、<code class="docutils literal notranslate"><span class="pre">std.stats.comb(n,</span> <span class="pre">k)</span></code> 可直接构造符号表达式。固定整数阶的第一类贝塞尔函数用 <code class="docutils literal notranslate"><span class="pre">diff</span></code> 求导。阶乘和组合数的参数为非负整数，<code class="docutils literal notranslate"><span class="pre">k</span> <span class="pre">&gt;</span> <span class="pre">n</span></code> 时组合数为零
+在原式有定义的范围内，阶乘和组合数之比可按整数移位化为有限乘积；组合数的上下参数可以同时移动。分母组合数须非零，分子越出支撑时保留零值。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.stats.rising(x,n)</span></code> 和 <code class="docutils literal notranslate"><span class="pre">falling(x,n)</span></code> 分别为有限数 <code class="docutils literal notranslate"><span class="pre">x</span></code> 起始的升、降阶乘。对非负整数 <code class="docutils literal notranslate"><span class="pre">n</span></code>，分别累乘 <code class="docutils literal notranslate"><span class="pre">x+j</span></code> 和 <code class="docutils literal notranslate"><span class="pre">x-j</span></code>，其中 <code class="docutils literal notranslate"><span class="pre">0</span> <span class="pre">≤</span> <span class="pre">j</span> <span class="pre">&lt;</span> <span class="pre">n</span></code>。零阶返回一，负数或分数起点也按有限乘积计算</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.elementary_integral(f,</span> <span class="pre">x)</span></code> 返回类别与数据数组。<code class="docutils literal notranslate"><span class="pre">&quot;elementary&quot;</span></code> 的唯一元素是原函数；<code class="docutils literal notranslate"><span class="pre">&quot;exponential&quot;</span></code> 给出指数、系数分子与分母、分母界、候选分子和余项。经换元证明时，第七项为坐标 <code class="docutils literal notranslate"><span class="pre">t=g(x)</span></code>，前六项中的原变量代表 <code class="docutils literal notranslate"><span class="pre">t</span></code>，条件仍约束原变量；<code class="docutils literal notranslate"><span class="pre">&quot;algebraic&quot;</span></code> 给出被开方量、根指数、特征标、基、候选原函数、余项和第一类标志（0 或 1）。后两类表示已证的初等积分障碍。无法判定时报告未决</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.series.symbolic_sum(f,</span> <span class="pre">k,</span> <span class="pre">a,</span> <span class="pre">b)</span></code> 对整数闭区间求和，空区间返回零。<code class="docutils literal notranslate"><span class="pre">telescoper(f,</span> <span class="pre">k,</span> <span class="pre">n)</span></code> 返回升移位系数数组 <code class="docutils literal notranslate"><span class="pre">c</span></code> 和有理证书 <code class="docutils literal notranslate"><span class="pre">r</span></code>，满足 <code class="docutils literal notranslate"><span class="pre">Σ</span> <span class="pre">c[j](n)</span> <span class="pre">f(n+j,k)</span> <span class="pre">=</span> <span class="pre">Δ_k(r(n,k)</span> <span class="pre">f(n,k))</span></code>。该恒等式在各项有定义处使用；定和还需要处理端点和支撑集
+有理函数和超几何项可通过差分原函数求和，例如 <code class="docutils literal notranslate"><span class="pre">symbolic_sum(k*factorial(k),</span> <span class="pre">k,</span> <span class="pre">0,</span> <span class="pre">n)</span></code> 在非负整数 <code class="docutils literal notranslate"><span class="pre">n</span></code> 上等于 <code class="docutils literal notranslate"><span class="pre">factorial(n+1)-1</span></code>。约分保留原始除数的定义域；递推求和须分别处理首项系数为零的行及移动边界。
+在完整区间 <code class="docutils literal notranslate"><span class="pre">0..n</span></code> 上，<code class="docutils literal notranslate"><span class="pre">symbolic_sum</span></code> 可对带多项式权的二项卷积 <code class="docutils literal notranslate"><span class="pre">comb(a,k)*comb(b,n-k)</span></code> 求和。<code class="docutils literal notranslate"><span class="pre">a,b</span></code> 为非负整数，超出支撑的项取零。
+有限和 <code class="docutils literal notranslate"><span class="pre">Σ</span> <span class="pre">P(k)*r^k</span></code> 在 <code class="docutils literal notranslate"><span class="pre">r=1</span></code> 时按多项式求和。<code class="docutils literal notranslate"><span class="pre">r=0</span></code> 时，正下标各项为零；包含零或负下标的非空区间须排除该比值。空区间仍返回零。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.special.jacobi_p(n,a,b,x)</span></code> 表示 Jacobi 多项式，阶数为非负整数，参数按多项式延拓，允许负整数。<code class="docutils literal notranslate"><span class="pre">linear_recurrence</span></code> 与 <code class="docutils literal notranslate"><span class="pre">symbolic_sum</span></code> 可以用它表示生成函数为两个线性因子幂之积的序列</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.special.elliptic_f(phi,m)</span></code>、<code class="docutils literal notranslate"><span class="pre">elliptic_e(phi,m)</span></code>、<code class="docutils literal notranslate"><span class="pre">elliptic_pi(n,phi,m)</span></code> 分别表示第一、第二、第三类实不完全椭圆积分。振幅 <code class="docutils literal notranslate"><span class="pre">phi</span></code> 用弧度，参数 <code class="docutils literal notranslate"><span class="pre">m</span></code> 为模的平方。取从 0 到振幅的实路径，第三类积分的分母包含 <code class="docutils literal notranslate"><span class="pre">1-n*sin(t)^2</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.series.euler_maclaurin(f,n,first,order)</span></code> 返回从 <code class="docutils literal notranslate"><span class="pre">first</span></code> 起的无穷尾和估计与绝对误差上界。支持可证明余项界的移位幂、衰减指数和几何项的有限线性组合</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">principal_value(integral(f,</span> <span class="pre">x,</span> <span class="pre">a,</span> <span class="pre">b))</span></code> 计算内部极点各自对称截断的柯西主值。<code class="docutils literal notranslate"><span class="pre">integral_convergence(integral(f,</span> <span class="pre">x,</span> <span class="pre">a,</span> <span class="pre">b),</span> <span class="pre">p)</span></code> 返回使反常积分收敛的实参数集合。<code class="docutils literal notranslate"><span class="pre">std.cas.complex_analysis.circle_integral(f,</span> <span class="pre">z,</span> <span class="pre">center,</span> <span class="pre">radius)</span></code> 沿逆时针圆周积分。<code class="docutils literal notranslate"><span class="pre">std.cas.integral_transforms.laplace</span></code> 可在首参数传入局部假设，第三项为收敛区域的条件数组</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.integral_transforms.z(f,n,z)</span></code> 返回单边 Z 变换 <code class="docutils literal notranslate"><span class="pre">Σ</span> <span class="pre">f(n)/z^n</span></code>、参数条件及收敛域条件，求和从 <code class="docutils literal notranslate"><span class="pre">n=0</span></code> 开始。多项式权可与几何序列、正弦余弦的乘积及正整数幂、<code class="docutils literal notranslate"><span class="pre">comb(m,n)</span></code>、<code class="docutils literal notranslate"><span class="pre">1/factorial(n)</span></code> 或除以 <code class="docutils literal notranslate"><span class="pre">factorial(n)</span></code> 的升降阶乘组合。收敛域按原级数的普通收敛判定，包含条件收敛的边界点。例如 <code class="docutils literal notranslate"><span class="pre">rising(1/2,n)/factorial(n)</span></code> 在 <code class="docutils literal notranslate"><span class="pre">z=-1</span></code> 收敛，在 <code class="docutils literal notranslate"><span class="pre">z=1</span></code> 发散。有限支撑序列允许任意非零 <code class="docutils literal notranslate"><span class="pre">z</span></code>；仅首项可能非零时也允许 <code class="docutils literal notranslate"><span class="pre">z=0</span></code>。原序列在首项的定义域限制仍然有效
+分段序列按分支顺序选取非负整数下标，单点也参与求和。有限窗口保留端点，延迟 <code class="docutils literal notranslate"><span class="pre">d</span></code> 项的尾序列贡献为从零重新编号后的变换乘以 <code class="docutils literal notranslate"><span class="pre">z^(-d)</span></code>。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.integral_transforms.inverse_laplace(F,s,t)</span></code> 支持分母为一次或二次多项式正整数次幂的严格真分式。参数导致极点合并时，使用相应的重根公式或保留区分根的条件</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.geometry</span></code> 中，<code class="docutils literal notranslate"><span class="pre">circle_line_intersection</span></code> 返回相交类型及带重数的交点，<code class="docutils literal notranslate"><span class="pre">parabola</span></code> 返回焦点和准线，<code class="docutils literal notranslate"><span class="pre">closest_on_segment</span></code> 返回最近点和距离</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.symbolic_matrix</span></code> 中，<code class="docutils literal notranslate"><span class="pre">rref_with_pivots(A)</span></code> 返回行最简形和从 1 起的主元列序号，<code class="docutils literal notranslate"><span class="pre">positive_definiteness_regions(A,</span> <span class="pre">a)</span></code> 分别给出正定和奇异半正定参数集合。<code class="docutils literal notranslate"><span class="pre">minimal_polynomial(A,</span> <span class="pre">x)</span></code> 求最小多项式，<code class="docutils literal notranslate"><span class="pre">diagonalizable(A)</span></code> 判断复数域可对角化性。<code class="docutils literal notranslate"><span class="pre">natural_power(context,</span> <span class="pre">A,</span> <span class="pre">n)</span></code> 求矩阵的自然数次幂，<code class="docutils literal notranslate"><span class="pre">exponential(context,</span> <span class="pre">A,</span> <span class="pre">t)</span></code> 求 <code class="docutils literal notranslate"><span class="pre">exp(t*A)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.series(expr,</span> <span class="pre">x,</span> <span class="pre">point,</span> <span class="pre">order)</span></code> 给出正则中心的 Taylor 截断多项式。<code class="docutils literal notranslate"><span class="pre">std.cas.series</span></code> 模块中的 <code class="docutils literal notranslate"><span class="pre">series</span></code> 和 <code class="docutils literal notranslate"><span class="pre">series_at_infinity</span></code> 分别沿正实轴在零点或无穷远展开，保留分数幂、对数项和余项。例如 <code class="docutils literal notranslate"><span class="pre">series(exp(sqrt(x)),</span> <span class="pre">x,</span> <span class="pre">3)</span></code> 保留到 <code class="docutils literal notranslate"><span class="pre">x^3</span></code>，余项为 <code class="docutils literal notranslate"><span class="pre">O(x^(7/2))</span></code>。对 <code class="docutils literal notranslate"><span class="pre">p</span> <span class="pre">+</span> <span class="pre">O(g)</span></code>，<code class="docutils literal notranslate"><span class="pre">remainder</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">g</span></code>，<code class="docutils literal notranslate"><span class="pre">remove_remainder</span></code> 返回 <code class="docutils literal notranslate"><span class="pre">p</span></code>。只求一项可用 <code class="docutils literal notranslate"><span class="pre">series_coefficient</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.series.puiseux(F,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">c,</span> <span class="pre">n)</span></code> 在 <code class="docutils literal notranslate"><span class="pre">x</span></code> 从右侧趋近 <code class="docutils literal notranslate"><span class="pre">c</span></code> 时展开 <code class="docutils literal notranslate"><span class="pre">F(x,y)</span> <span class="pre">=</span> <span class="pre">0</span></code> 的各个分支，保留重数。<code class="docutils literal notranslate"><span class="pre">revert([0,</span> <span class="pre">a,</span> <span class="pre">b,</span> <span class="pre">...],</span> <span class="pre">n)</span></code> 返回复合逆级数的前 <code class="docutils literal notranslate"><span class="pre">n</span></code> 个系数（含常数项），要求 <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">!=</span> <span class="pre">0</span></code>。省略 <code class="docutils literal notranslate"><span class="pre">n</span></code> 时按输入长度截断</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.series.intersection_multiplicity(F,</span> <span class="pre">G,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">x0,</span> <span class="pre">y0)</span></code> 给出两条平面代数曲线在指定点的局部交数。隐式代数根 <code class="docutils literal notranslate"><span class="pre">root_of(k,c0,...,cN)</span></code> 按从零开始的索引标识首一多项式 <code class="docutils literal notranslate"><span class="pre">z^(N+1)</span> <span class="pre">+</span> <span class="pre">cN*z^N</span> <span class="pre">+</span> <span class="pre">...</span> <span class="pre">+</span> <span class="pre">c0</span></code> 的根。</p></li>
+<li><p>在 <code class="docutils literal notranslate"><span class="pre">std.cas.series</span></code> 中，<code class="docutils literal notranslate"><span class="pre">diff(f,</span> <span class="pre">x,</span> <span class="pre">n)</span></code> 先求导再截断，<code class="docutils literal notranslate"><span class="pre">integrate(f,</span> <span class="pre">x,</span> <span class="pre">n)</span></code> 给出忽略积分常数的局部原函数展开，<code class="docutils literal notranslate"><span class="pre">revert(f,</span> <span class="pre">x,</span> <span class="pre">n)</span></code> 给出零点附近的复合逆展开。<code class="docutils literal notranslate"><span class="pre">compare_scales(f,</span> <span class="pre">g,</span> <span class="pre">x)</span></code> 沿正实轴趋近零时比较绝对值的阶，依次用 −1、0、1 表示较小、同阶、较大，要求 <code class="docutils literal notranslate"><span class="pre">g</span></code> 在该邻域内不恒为零。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.series.convergence_interval(term,</span> <span class="pre">index,</span> <span class="pre">parameter)</span></code> 依次返回收敛、绝对收敛、条件收敛和发散的参数集合。<code class="docutils literal notranslate"><span class="pre">linear_recurrence(coefficients,</span> <span class="pre">forcing,</span> <span class="pre">initial,</span> <span class="pre">first,</span> <span class="pre">index)</span></code> 按从最近项到最远项的系数及从 <code class="docutils literal notranslate"><span class="pre">first</span></code> 起的连续初值返回通项和可确定的稳态值。<code class="docutils literal notranslate"><span class="pre">fourier_coefficients(f,</span> <span class="pre">t,</span> <span class="pre">period,</span> <span class="pre">n)</span></code> 返回中心周期区间上的常数项、余弦系数、正弦系数和接合点的级数和</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.assumptions</span></code> 构造显式局部假设。<code class="docutils literal notranslate"><span class="pre">std.cas.conditions_of</span></code> 返回数学对象所带的条件，<code class="docutils literal notranslate"><span class="pre">std.cas.is_unevaluated</span></code> 查询是否保留未求值操作 <a class="footnote-reference brackets" href="#id52" id="id28" role="doc-noteref"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></a>；普通计算不以查询这两项为前提</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.cas.ordinary_differential_equations</span></code> 的标量方程求解直接返回数学值，<code class="docutils literal notranslate"><span class="pre">curves</span></code> 可查看解曲线及各自的参数和条件；<code class="docutils literal notranslate"><span class="pre">constant_system</span></code> 按分量返回 <code class="docutils literal notranslate"><span class="pre">array&lt;num&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">integral_curves</span></code> 给出微分形式的局部积分曲线。对实方程 <code class="docutils literal notranslate"><span class="pre">y'</span> <span class="pre">=</span> <span class="pre">g(x)</span> <span class="pre">sqrt(y)</span></code> 的零初值，在初值点两侧分别判定能否立即离开零解。在初值点的某个开邻域内相同的解具有相同的局部行为，延拓到更大区间时可以有不同的等待时间</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linear_equation</span></code> 在每个满足条件的连通区间上给出通解，各区间的积分常数独立。一阶方程的首项系数有唯一孤立实零点时，求解器还尝试用原方程认证穿越该点的解。<code class="docutils literal notranslate"><span class="pre">curves</span></code> 分别列出正规解族和另有定义域的延拓解，<code class="docutils literal notranslate"><span class="pre">linear_parts</span></code> 取正规解族的基、特解和自由参数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">linear_initial_value</span></code> 的系数按导数阶数从高到低排列，初值从函数值开始按阶数递增。<code class="docutils literal notranslate"><span class="pre">fit_linear</span></code> 用已有通解拟合初值</p></li>
+</ul>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.math.{sin, sqrt, evalf}
+use std.cas.{diff, integrate, solve, subs}
+
+sym x
+print("导数:", diff(sin(x), x))
+let primitive_value = integrate(x^2, x)
+print("积分:", primitive_value)
+print("解集:", solve(x^2 == 1, x))
+print("代入:", subs(x^2 + 1, x =&gt; 2))
+print("近似:", evalf(sqrt(2), 50))
+</pre></div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">num</span></code> 和数学容器的 <code class="docutils literal notranslate"><span class="pre">==</span></code>/<code class="docutils literal notranslate"><span class="pre">!=</span></code> 构造数学关系；逐元素比较生成关系值元素。
 布尔结构查询使用 <code class="docutils literal notranslate"><span class="pre">std.cas.same_structure</span></code>，内部集合去重、哈希和匹配也使用结构规则，
 不调用构造关系的相等运算或有限证明。
@@ -502,28 +627,28 @@ let (U, S, V) = linalg.svd(A)
 <code class="docutils literal notranslate"><span class="pre">Unknown</span></code> 表示证明未决，不能作为 <code class="docutils literal notranslate"><span class="pre">Different</span></code>；预算/规则通过显式查询参数配置，
 不得依赖无作用域的可变全局设置。取消和运行时故障仍以错误传播。</p>
 </section>
-<section id="id24">
-<h4>4.7 区间与整数范围<a class="headerlink" href="#id24" title="链接到此标题。">¶</a></h4>
-<p>数学区间默认为实数集合，整数端点不把它改为整数集合，构造与成员语义见 LSR-017 <a class="footnote-reference brackets" href="#id50" id="id25" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>。
-端点倒置时区间为空；端点相等时仅双闭区间为单点，其余为空。
+<section id="id29">
+<h4>4.7 区间与整数范围<a class="headerlink" href="#id29" title="链接到此标题。">¶</a></h4>
+<p>数学区间默认为实数集合，整数端点不把它改为整数集合，构造与成员语义见 LSR-017 <a class="footnote-reference brackets" href="#id55" id="id30" role="doc-noteref"><span class="fn-bracket">[</span>10<span class="fn-bracket">]</span></a>。
+端点倒置时区间为空；有限端点相等时仅双闭区间为单点，其余为空。无穷端点始终开放，不是实数成员。
 端点顺序未知时保留符号区间，代入后继续按同一规则判定。
 普通端点和符号端点没有不同的成员域或值语义。
-端点必须满足实数值约束；实性未决报告 <code class="docutils literal notranslate"><span class="pre">Inconclusive</span></code>，而不是猜测成员域。
+有限端点必须满足实数值约束；实性未决报告 <code class="docutils literal notranslate"><span class="pre">Inconclusive</span></code>，而不是猜测成员域。
 区间整体 <code class="docutils literal notranslate"><span class="pre">==</span></code>/<code class="docutils literal notranslate"><span class="pre">!=</span></code> 构造数学关系，布尔结构查询使用 <code class="docutils literal notranslate"><span class="pre">same_structure</span></code>。
 整数 <code class="docutils literal notranslate"><span class="pre">range</span></code> 与实区间独立，其步进和取值须可具体计算；
 不得从端点的内部表示推断 <code class="docutils literal notranslate"><span class="pre">interval&lt;int&gt;</span></code>。</p>
 </section>
 </section>
-<section id="id26">
-<h3>5. 常量系统<a class="headerlink" href="#id26" title="链接到此标题。">¶</a></h3>
+<section id="id31">
+<h3>5. 常量系统<a class="headerlink" href="#id31" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">std.constants</span></code> 暴露 LSR-002 <a class="footnote-reference brackets" href="#id42" id="id27" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> 定义的常量集合</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std.constants</span></code> 暴露 LSR-002 <a class="footnote-reference brackets" href="#id47" id="id32" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> 定义的常量集合</p></li>
 <li><p>常量以只读绑定导出</p></li>
-<li><p>常量单位必须与 LSR-000 <a class="footnote-reference brackets" href="#id41" id="id28" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 量纲系统一致</p></li>
-<li><p>精确、测量和参考常量按 LSR-002 <a class="footnote-reference brackets" href="#id42" id="id29" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> 分类；有限测量/参考数据不得标为物理精确值</p></li>
+<li><p>常量单位必须与 LSR-000 <a class="footnote-reference brackets" href="#id46" id="id33" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 量纲系统一致</p></li>
+<li><p>精确、测量和参考常量按 LSR-002 <a class="footnote-reference brackets" href="#id47" id="id34" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a> 分类；有限测量/参考数据不得标为物理精确值</p></li>
 </ul>
-<section id="id30">
-<h4>5.1 用户自定义常量<a class="headerlink" href="#id30" title="链接到此标题。">¶</a></h4>
+<section id="id35">
+<h4>5.1 用户自定义常量<a class="headerlink" href="#id35" title="链接到此标题。">¶</a></h4>
 <p>用户可在 <code class="docutils literal notranslate"><span class="pre">user/constants.lm</span></code> 中定义模型采用的常量：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>use std.math.{pi}
 
@@ -538,8 +663,8 @@ const TAU = 2 * pi
 <li><p>常量为只读绑定；编译期校验覆盖重定义与写入</p></li>
 </ul>
 </section>
-<section id="id31">
-<h4>5.2 用户自定义单位<a class="headerlink" href="#id31" title="链接到此标题。">¶</a></h4>
+<section id="id36">
+<h4>5.2 用户自定义单位<a class="headerlink" href="#id36" title="链接到此标题。">¶</a></h4>
 <p>用户可在 <code class="docutils literal notranslate"><span class="pre">user/units.lm</span></code> 中定义单位：</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>unit score
 unit token
@@ -564,8 +689,8 @@ let v = EARTH_GRAVITY * 2&lt;s&gt;
 </div>
 </section>
 </section>
-<section id="id32">
-<h3>6. 错误模型<a class="headerlink" href="#id32" title="链接到此标题。">¶</a></h3>
+<section id="id37">
+<h3>6. 错误模型<a class="headerlink" href="#id37" title="链接到此标题。">¶</a></h3>
 <p>标准库错误采用可诊断错误码，至少覆盖：</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">DomainError</span></code> ：输入确定超出所用运算的定义域（如 <code class="docutils literal notranslate"><span class="pre">1/0</span></code>；复主值 <code class="docutils literal notranslate"><span class="pre">log(-1)</span></code> 不属此例）</p></li>
@@ -577,16 +702,18 @@ let v = EARTH_GRAVITY * 2&lt;s&gt;
 <li><p><code class="docutils literal notranslate"><span class="pre">NumericalFailure</span></code> ：近似计算或机器转换无法满足精度/范围契约</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ResourceLimit</span></code>、<code class="docutils literal notranslate"><span class="pre">Cancelled</span></code> ：计算资源耗尽或取消</p></li>
 </ul>
-<p>普通数学函数直接返回签名声明的结果值。计算失败通过 LSR-018 <a class="footnote-reference brackets" href="#id48" id="id33" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> 的 <code class="docutils literal notranslate"><span class="pre">raise</span></code>
-与故障传播机制报告；错误类别、操作和消息必须保留，不以零、空结果或低精度结果冒充成功。
-<code class="docutils literal notranslate"><span class="pre">if</span></code>/<code class="docutils literal notranslate"><span class="pre">while</span></code> 接受布尔值或数学关系，关系自动判真，未知报告 <code class="docutils literal notranslate"><span class="pre">Inconclusive</span></code>；
+<p>普通数学函数直接返回签名声明的结果值。计算失败按 LSR-018 <a class="footnote-reference brackets" href="#id53" id="id38" role="doc-noteref"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></a> 的故障传播规则自动传到当前执行请求边界；保留错误类别、操作、消息和可用的源码位置，不以零、空结果或低精度结果冒充成功。</p>
+<p>数值求根返回的停止原因区分残差达标、有效括区达标和仅步长达标。前两项表示满足相应容差；仅步长达标时收敛标记为假，保留当前点及残差。数值常微分方程的固定步长取给定幅值，方向由起止点确定，末步截到终点。提前停止时保留实际到达的时间、状态和停止原因。</p>
+<p>积分估计误差和自适应常微分方程的局部误差用于步长与停止判断。只有算法明确给出经验证的界时，才能将其作为误差上界使用。迭代达到上限、停滞、数值失败和资源耗尽均须保留各自原因。</p>
+<p><code class="docutils literal notranslate"><span class="pre">std.integrate.adaptive</span></code> 与 <code class="docutils literal notranslate"><span class="pre">std.cas.integrate_adaptive</span></code> 在开放子区间使用嵌入式 Gauss–Kronrod 求积。可在精度后传入 <code class="docutils literal notranslate"><span class="pre">breakpoints</span> <span class="pre">array&lt;num&gt;</span></code>，指定闭区间内的有限实数分点。分点顺序不限，重复点与端点只计一次。求积保留积分方向，节点避开分点和端点，所有子区间共享全局误差容限。已知的跳跃或局部尖峰应显式给出分点；有限采样可能遗漏节点之间的变化。</p>
+<p><code class="docutils literal notranslate"><span class="pre">if</span></code>/<code class="docutils literal notranslate"><span class="pre">while</span></code> 接受布尔值或数学关系，关系自动判真，未知报告 <code class="docutils literal notranslate"><span class="pre">Inconclusive</span></code>；
 数字不能作真假转换。普通布尔逻辑短路，关系上的逻辑运算构造表达式，
 程序控制流仅执行已确定分支，不把副作用隐式符号化。
-求解接口在证明解集为空时返回空集合，在完整解集待定时遵循 LSR-013 <a class="footnote-reference brackets" href="#id45" id="id34" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>，
+求解接口在证明解集为空时返回空集合，在完整解集待定时遵循 LSR-013 <a class="footnote-reference brackets" href="#id50" id="id39" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>，
 不得把算法未完成伪装为无解。可保留的未求值数学结果与错误、三态证明未决是不同契约。</p>
 </section>
-<section id="id35">
-<h3>7. 性能与确定性约束<a class="headerlink" href="#id35" title="链接到此标题。">¶</a></h3>
+<section id="id40">
+<h3>7. 性能与确定性约束<a class="headerlink" href="#id40" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p>同版本标准库在同一输入下必须给出可重现结果（随机模块除外）</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">std.random</span></code> 在固定种子下必须可重放</p></li>
@@ -594,21 +721,20 @@ let v = EARTH_GRAVITY * 2&lt;s&gt;
 不以误差容差改写数学 <code class="docutils literal notranslate"><span class="pre">==</span></code>、<code class="docutils literal notranslate"><span class="pre">===</span></code> 或结构查询</p></li>
 </ul>
 </section>
-<section id="id36">
-<h3>8. 版本与稳定性<a class="headerlink" href="#id36" title="链接到此标题。">¶</a></h3>
+<section id="id41">
+<h3>8. 版本与稳定性<a class="headerlink" href="#id41" title="链接到此标题。">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">std</span></code> 下 API 采用语义化版本管理</p></li>
 <li><p>对外函数签名变更属于破坏性变更，需提升主版本</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">std</span></code> 2.0.0 起，<code class="docutils literal notranslate"><span class="pre">groebner_basis</span></code> 和 <code class="docutils literal notranslate"><span class="pre">reduced_groebner_basis</span></code> 的返回类型从 <code class="docutils literal notranslate"><span class="pre">set&lt;num&gt;</span></code> 改为 <code class="docutils literal notranslate"><span class="pre">basis</span></code>。旧调用省略单项式序时仍使用字典序。需要集合时改用 <code class="docutils literal notranslate"><span class="pre">polynomials(b)</span></code>，判成员或消元时直接传 <code class="docutils literal notranslate"><span class="pre">b</span></code>，不再用 <code class="docutils literal notranslate"><span class="pre">set_to_array</span></code> 转换</p></li>
 <li><p>新增函数保持向后兼容调用行为；既有函数语义保持稳定</p></li>
-<li><p>无序、按相等关系去重的同类数学结果使用集合 <a class="footnote-reference brackets" href="#id45" id="id37" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>；按固定位置区分的结果使用元组 <a class="footnote-reference brackets" href="#id49" id="id38" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>，需要顺序或重数的结果使用向量或接口定义的组合</p></li>
+<li><p>无序、按相等关系去重的同类数学结果使用集合 <a class="footnote-reference brackets" href="#id50" id="id42" role="doc-noteref"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></a>；按固定位置区分的结果使用元组 <a class="footnote-reference brackets" href="#id54" id="id43" role="doc-noteref"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></a>，需要顺序或重数的结果使用向量或接口定义的组合</p></li>
 </ul>
 </section>
-<section id="id39">
-<h3>9. 示例<a class="headerlink" href="#id39" title="链接到此标题。">¶</a></h3>
+<section id="id44">
+<h3>9. 示例<a class="headerlink" href="#id44" title="链接到此标题。">¶</a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>import std.math
-import std.linalg as la
-use std.stats.{mean, std}
-use std.units.{strip}
+use std.stats.{mean, stddev}
 
 let A = mat[2,1;1,3]
 let B = mat[1;2]
@@ -618,62 +744,63 @@ let angle = math.pi / 4
 let s = math.sin(angle)
 
 let speed = 36&lt;km/h&gt;
-let raw_si = strip(speed as &lt;m/s&gt;)
+let raw_si = speed as num
+print(X, s, raw_si)
 
 let xs = vec[1,2,3,4,5]
 let m = mean(xs)
-let sd = std(xs)
+let sd = stddev(xs)
+print("均值和标准差:", m, sd)
 </pre></div>
 </div>
 </section>
-<section id="id40">
-<h3>10. 引用<a class="headerlink" href="#id40" title="链接到此标题。">¶</a></h3>
+<section id="id45">
+<h3>10. 引用<a class="headerlink" href="#id45" title="链接到此标题。">¶</a></h3>
 <aside class="footnote-list brackets">
-<aside class="footnote brackets" id="id41" role="doc-footnote">
+<aside class="footnote brackets" id="id46" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id14">2</a>,<a role="doc-backlink" href="#id28">3</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id6">1</a>,<a role="doc-backlink" href="#id13">2</a>,<a role="doc-backlink" href="#id33">3</a>)</span>
 <p><a class="reference internal" href="LSR-000.html"><span class="doc">LSR-000 - Lamina 核心语言规范（草案）</span></a> - 语言核心语法与运算符语义</p>
 </aside>
-<aside class="footnote brackets" id="id42" role="doc-footnote">
+<aside class="footnote brackets" id="id47" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id27">2</a>,<a role="doc-backlink" href="#id29">3</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id9">1</a>,<a role="doc-backlink" href="#id32">2</a>,<a role="doc-backlink" href="#id34">3</a>)</span>
 <p><a class="reference internal" href="LSR-002.html"><span class="doc">LSR-002 - 标准常量规范</span></a> - 标准常量定义来源</p>
 </aside>
-<aside class="footnote brackets" id="id43" role="doc-footnote">
+<aside class="footnote brackets" id="id48" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id3">3</a><span class="fn-bracket">]</span></span>
 <p><a class="reference internal" href="LSR-003.html"><span class="doc">LSR-003 - Lamina C 扩展与插件规范</span></a> - 标准库可由扩展模块补充实现</p>
 </aside>
-<aside class="footnote brackets" id="id44" role="doc-footnote">
+<aside class="footnote brackets" id="id49" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>4<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id20">1</a>,<a role="doc-backlink" href="#id21">2</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id22">1</a>,<a role="doc-backlink" href="#id23">2</a>)</span>
 <p><a class="reference internal" href="LSR-008.html"><span class="doc">LSR-008 - 量纲剥离（Unit Stripping）规范</span></a> - <code class="docutils literal notranslate"><span class="pre">as</span> <span class="pre">num</span></code> 量纲剥离语义来源</p>
 </aside>
-<aside class="footnote brackets" id="id45" role="doc-footnote">
+<aside class="footnote brackets" id="id50" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>5<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id34">1</a>,<a role="doc-backlink" href="#id37">2</a>)</span>
-<p><a class="reference internal" href="LSR-013.html"><span class="doc">LSR-013 - 集合类型规范</span></a> - 有限集合与数学解集返回约定</p>
+<span class="backrefs">(<a role="doc-backlink" href="#id15">1</a>,<a role="doc-backlink" href="#id26">2</a>,<a role="doc-backlink" href="#id27">3</a>,<a role="doc-backlink" href="#id39">4</a>,<a role="doc-backlink" href="#id42">5</a>)</span>
+<p><a class="reference internal" href="LSR-013.html"><span class="doc">LSR-013 - 集合类型规范</span></a> - 数学集合、解集与有限枚举</p>
 </aside>
-<aside class="footnote brackets" id="id46" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id18">6</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id51" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id20">6</a><span class="fn-bracket">]</span></span>
 <p><a class="reference internal" href="LSR-010.html"><span class="doc">LSR-010 - 虚数单位与复数规范</span></a> - <code class="docutils literal notranslate"><span class="pre">std.math</span></code> 复数常量与复数函数语义来源</p>
 </aside>
-<aside class="footnote brackets" id="id47" role="doc-footnote">
+<aside class="footnote brackets" id="id52" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>7<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id17">2</a>,<a role="doc-backlink" href="#id23">3</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id8">1</a>,<a role="doc-backlink" href="#id18">2</a>,<a role="doc-backlink" href="#id19">3</a>,<a role="doc-backlink" href="#id25">4</a>,<a role="doc-backlink" href="#id28">5</a>)</span>
 <p><a class="reference internal" href="LSR-016.html"><span class="doc">LSR-016 - 数学值与符号操作规范</span></a> - <code class="docutils literal notranslate"><span class="pre">std.cas</span></code> 的结构、等价、化简与符号操作</p>
 </aside>
-<aside class="footnote brackets" id="id48" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span>8<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id10">1</a>,<a role="doc-backlink" href="#id33">2</a>)</span>
-<p><a class="reference internal" href="LSR-018.html"><span class="doc">LSR-018 - Never 底类型与 raise 终止效应规范</span></a> - 数学错误值与故障传播</p>
+<aside class="footnote brackets" id="id53" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id38">8</a><span class="fn-bracket">]</span></span>
+<p><a class="reference internal" href="LSR-018.html"><span class="doc">LSR-018 - Never 底类型与 raise 终止效应规范</span></a> - 结构化数学错误与故障传播</p>
 </aside>
-<aside class="footnote brackets" id="id49" role="doc-footnote">
+<aside class="footnote brackets" id="id54" role="doc-footnote">
 <span class="label"><span class="fn-bracket">[</span>9<span class="fn-bracket">]</span></span>
-<span class="backrefs">(<a role="doc-backlink" href="#id19">1</a>,<a role="doc-backlink" href="#id22">2</a>,<a role="doc-backlink" href="#id38">3</a>)</span>
+<span class="backrefs">(<a role="doc-backlink" href="#id17">1</a>,<a role="doc-backlink" href="#id21">2</a>,<a role="doc-backlink" href="#id24">3</a>,<a role="doc-backlink" href="#id43">4</a>)</span>
 <p><a class="reference internal" href="LSR-012.html"><span class="doc">LSR-012 - 元组类型规范</span></a> - 按固定位置组合与解构多个结果</p>
 </aside>
-<aside class="footnote brackets" id="id50" role="doc-footnote">
-<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id25">10</a><span class="fn-bracket">]</span></span>
+<aside class="footnote brackets" id="id55" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id30">10</a><span class="fn-bracket">]</span></span>
 <p><a class="reference internal" href="LSR-017.html"><span class="doc">LSR-017 - 区间类型规范</span></a> - 默认实数区间及符号端点</p>
 </aside>
 </aside>
